@@ -6,10 +6,16 @@ Created on 2017-12-20
 '''
 import base64
 import json
+import warnings
+
 import rsa
 
-from alipay.aop.api.constant.CommonConstants import PYTHON_VERSION_3
+from alipay.aop.api.AlipayClientConfig import validate_sign_type
 from alipay.aop.api.util.StringUtils import *
+
+
+_UNSPECIFIED = object()
+_HASH_METHODS = {'RSA2': 'SHA-256', 'RSA': 'SHA-1'}
 
 
 def get_sign_content(all_params):
@@ -31,30 +37,40 @@ def fill_public_key_marker(public_key):
     return add_start_end(public_key, "-----BEGIN PUBLIC KEY-----\n", "\n-----END PUBLIC KEY-----")
 
 
+def _message_bytes(message, charset):
+    if isinstance(message, bytes):
+        return message
+    if isinstance(message, str):
+        return message.encode(charset)
+    raise TypeError('message must be str or bytes')
+
+
+def _sign(private_key, sign_content, charset, sign_type):
+    key = rsa.PrivateKey.load_pkcs1(fill_private_key_marker(private_key), format='PEM')
+    signature = rsa.sign(_message_bytes(sign_content, charset), key, _HASH_METHODS[sign_type])
+    return base64.b64encode(signature).decode('ascii')
+
+
 def sign_with_rsa(private_key, sign_content, charset):
-    if PYTHON_VERSION_3:
-        sign_content = sign_content.encode(charset)
-    private_key = fill_private_key_marker(private_key)
-    signature = rsa.sign(sign_content, rsa.PrivateKey.load_pkcs1(private_key, format='PEM'), 'SHA-1')
-    sign = base64.b64encode(signature)
-    if PYTHON_VERSION_3:
-        sign = str(sign, encoding=charset)
-    return sign
+    return _sign(private_key, sign_content, charset, 'RSA')
 
 
 def sign_with_rsa2(private_key, sign_content, charset):
-    if PYTHON_VERSION_3:
-        sign_content = sign_content.encode(charset)
-    private_key = fill_private_key_marker(private_key)
-    signature = rsa.sign(sign_content, rsa.PrivateKey.load_pkcs1(private_key, format='PEM'), 'SHA-256')
-    sign = base64.b64encode(signature)
-    if PYTHON_VERSION_3:
-        sign = str(sign, encoding=charset)
-    return sign
+    return _sign(private_key, sign_content, charset, 'RSA2')
 
 
-def verify_with_rsa(public_key, message, sign):
-    public_key = fill_public_key_marker(public_key)
-    sign = base64.b64decode(sign)
-    return bool(rsa.verify(message, sign, rsa.PublicKey.load_pkcs1_openssl_pem(public_key)))
+def verify_with_rsa(public_key, message, sign, sign_type=_UNSPECIFIED, charset='utf-8'):
+    """按本地 sign_type 验签。旧三参数调用仅保留兼容，仍由 rsa 识别摘要算法。"""
+    if sign_type is _UNSPECIFIED:
+        warnings.warn("Pass sign_type from local configuration to verify_with_rsa "
+                      "(normally 'RSA2'); automatic detection is deprecated.",
+                      DeprecationWarning, stacklevel=2)
+    else:
+        validate_sign_type(sign_type)
+    key = rsa.PublicKey.load_pkcs1_openssl_pem(fill_public_key_marker(public_key))
+    signature = base64.b64decode(sign, validate=sign_type is not _UNSPECIFIED)
+    actual = rsa.verify(_message_bytes(message, charset), signature, key)
+    if sign_type is _UNSPECIFIED:
+        return bool(actual)
+    return actual == _HASH_METHODS[sign_type]
 

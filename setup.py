@@ -44,7 +44,7 @@ try:
 finally:
     desc_file.close()
 
-requires = ["pycryptodome","rsa"]
+requires = ["pycryptodome>=3.20.0", "rsa>=4.9.1"]
 
 setup(
     name=NAME,
@@ -60,14 +60,12 @@ setup(
     include_package_data=True,
     platforms='any',
     install_requires=requires,
+    python_requires='>=3.6',
     classifiers=(
         'Intended Audience :: Developers',
         'License :: OSI Approved :: Apache Software License',
         'Programming Language :: Python',
-        'Programming Language :: Python :: 2.6',
-        'Programming Language :: Python :: 2.7',
         'Programming Language :: Python :: 3',
-        'Programming Language :: Python :: 3.3',
         'Topic :: Software Development',
     )
 )

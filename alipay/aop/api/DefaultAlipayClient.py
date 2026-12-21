@@ -8,6 +8,7 @@ Created on 2017-12-20
 import datetime
 import uuid
 
+from alipay.aop.api.AlipayClientConfig import validate_sign_type
 from alipay.aop.api.constant.ParamConstants import *
 from alipay.aop.api.util.WebUtils import *
 from alipay.aop.api.util.SignatureUtils import *
@@ -38,7 +39,7 @@ class DefaultAlipayClient(object):
         common_params[P_CHARSET] = self.__config.charset
         common_params[P_FORMAT] = self.__config.format
         common_params[P_VERSION] = params[P_VERSION]
-        common_params[P_SIGN_TYPE] = self.__config.sign_type
+        common_params[P_SIGN_TYPE] = validate_sign_type(self.__config.sign_type)
         if self.__config.encrypt_type:
             common_params[P_ENCRYPT_TYPE] = self.__config.encrypt_type
         if has_value(params, P_APP_AUTH_TOKEN):
@@ -123,10 +124,8 @@ class DefaultAlipayClient(object):
         sign = ''
         if not self.__config.skip_sign:
             try:
-                if self.__config.sign_type and self.__config.sign_type == 'RSA2':
-                    sign = sign_with_rsa2(self.__config.app_private_key, sign_content, self.__config.charset)
-                else:
-                    sign = sign_with_rsa(self.__config.app_private_key, sign_content, self.__config.charset)
+                signer = {'RSA2': sign_with_rsa2, 'RSA': sign_with_rsa}[common_params[P_SIGN_TYPE]]
+                sign = signer(self.__config.app_private_key, sign_content, self.__config.charset)
             except Exception as e:
                 raise RequestException('[' + THREAD_LOCAL.uuid + ']request sign failed. ' + str(e))
             common_params[P_SIGN] = sign
@@ -142,7 +141,7 @@ class DefaultAlipayClient(object):
     内部方法，解析请求返回结果并做验签
     """
     def __parse_response(self, response_str):
-        if PYTHON_VERSION_3:
+        if isinstance(response_str, bytes):
             response_str = response_str.decode(self.__config.charset)
         if THREAD_LOCAL.logger:
             THREAD_LOCAL.logger.info('[' + THREAD_LOCAL.uuid + ']response:' + response_str)
@@ -167,10 +166,6 @@ class DefaultAlipayClient(object):
                 return response_str
 
             response_content = response_str[begin_index:end_index]
-            if PYTHON_VERSION_3:
-                response_content = response_content.encode(self.__config.charset)
-
-            response_content = response_content.decode(self.__config.charset)
             if has_encrypted and self.__config.encrypt_type and self.__config.encrypt_key:
                 response_content = decrypt_content(response_content[1:-1], self.__config.encrypt_type,
                                                    self.__config.encrypt_key, self.__config.charset)
@@ -195,8 +190,6 @@ class DefaultAlipayClient(object):
                         sign_start_index = em2.start()
                         sign_end_index = em2.end()
                 response_content = response_str[em1.end() - 1:sign_start_index + 1]
-                if PYTHON_VERSION_3:
-                    response_content = response_content.encode(self.__config.charset)
                 sign = response_str[sign_end_index:response_str.find("\"", sign_end_index)]
         if not response_content:
             m1 = PATTERN_RESPONSE_BEGIN.search(response_str)
@@ -211,17 +204,15 @@ class DefaultAlipayClient(object):
                     sign_start_index = m2.start()
                     sign_end_index = m2.end()
             response_content = response_str[m1.end() - 1:sign_start_index + 1]
-            if PYTHON_VERSION_3:
-                response_content = response_content.encode(self.__config.charset)
             sign = response_str[sign_end_index:response_str.find("\"", sign_end_index)]
         try:
-            verify_res = verify_with_rsa(self.__config.alipay_public_key, response_content, sign)
+            verify_res = verify_with_rsa(self.__config.alipay_public_key, response_content, sign,
+                                         sign_type=self.__config.sign_type, charset=self.__config.charset)
         except Exception as e:
             raise ResponseException('[' + THREAD_LOCAL.uuid + ']response sign verify failed. ' + str(e) + \
                                     ' ' + response_str)
         if not verify_res:
             raise ResponseException('[' + THREAD_LOCAL.uuid + ']response sign verify failed. ' + response_str)
-        response_content = response_content.decode(self.__config.charset)
         if has_encrypted:
             response_content = decrypt_content(response_content[1:-1], self.__config.encrypt_type,
                                                self.__config.encrypt_key, self.__config.charset)

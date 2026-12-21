@@ -7,13 +7,19 @@ Created on 2017-12-20
 '''
 
 
+def validate_sign_type(sign_type):
+    if sign_type not in ('RSA2', 'RSA'):
+        raise ValueError("sign_type must be 'RSA2' or 'RSA'")
+    return sign_type
+
+
 class AlipayClientConfig(object):
 
     def __init__(self, sandbox_debug=False):
 
         # 开发者应用id
         self._app_id = ''
-        # 请求签名类型，推荐RSA2
+        # 请求签名与响应验签共用本地配置，默认 RSA2
         self._sign_type = 'RSA2'
         # 开发者应用私钥
         self._app_private_key = ''
@@ -54,7 +60,7 @@ class AlipayClientConfig(object):
 
     @sign_type.setter
     def sign_type(self, value):
-        self._sign_type = value
+        self._sign_type = validate_sign_type(value)
 
     @property
     def app_private_key(self):

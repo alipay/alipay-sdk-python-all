@@ -19,6 +19,24 @@ Issues
 注：为了提高开发者问题的响应时效，github本身的issue功能已关闭，支付宝开放社区中发帖的问题，通常会在2小时内响应。
 
 
+签名与验签
+----------------
+
+使用 Python 3.6 或更高版本。客户端从本地配置读取 ``sign_type``，请求签名和响应验签使用同一种算法。
+默认值 ``RSA2`` 对应 SHA-256。仅在旧接入明确要求 SHA-1 时配置 ``RSA``。显式设置空值或其他值会抛出 ``ValueError``。
+
+公共验签函数的旧三参数形式保留自动识别行为，并发出 ``DeprecationWarning``。
+请迁移到显式传入本地签名类型的形式。文本按指定字符集编码，字节串直接验签。返回 False 或出现异常时应停止处理。
+
+.. code-block:: python
+
+    from alipay.aop.api.util.SignatureUtils import verify_with_rsa
+
+    def verify_notification(config, content, signature):
+        if not verify_with_rsa(config.alipay_public_key, content, signature,
+                               sign_type=config.sign_type, charset=config.charset):
+            raise ValueError("通知验签失败")
+
 Example
 ----------------
 
@@ -58,6 +76,7 @@ Example
         设置配置，包括支付宝网关地址、app_id、应用私钥、支付宝公钥等，其他配置值可以查看AlipayClientConfig的定义。
         """
         alipay_client_config = AlipayClientConfig()
+        alipay_client_config.sign_type = 'RSA2'
         alipay_client_config.server_url = 'https://openapi.alipay.com/gateway.do'
         alipay_client_config.app_id = '[your app_id]'
         alipay_client_config.app_private_key = '[your app private key]'
