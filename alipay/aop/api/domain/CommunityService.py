@@ -12,6 +12,7 @@ class CommunityService(object):
         self._daily_end = None
         self._daily_start = None
         self._out_bill_url = None
+        self._prepay_enabled = None
         self._service_type = None
 
     @property
@@ -43,6 +44,13 @@ class CommunityService(object):
     def out_bill_url(self, value):
         self._out_bill_url = value
     @property
+    def prepay_enabled(self):
+        return self._prepay_enabled
+
+    @prepay_enabled.setter
+    def prepay_enabled(self, value):
+        self._prepay_enabled = value
+    @property
     def service_type(self):
         return self._service_type
 
@@ -73,6 +81,11 @@ class CommunityService(object):
                 params['out_bill_url'] = self.out_bill_url.to_alipay_dict()
             else:
                 params['out_bill_url'] = self.out_bill_url
+        if self.prepay_enabled:
+            if hasattr(self.prepay_enabled, 'to_alipay_dict'):
+                params['prepay_enabled'] = self.prepay_enabled.to_alipay_dict()
+            else:
+                params['prepay_enabled'] = self.prepay_enabled
         if self.service_type:
             if hasattr(self.service_type, 'to_alipay_dict'):
                 params['service_type'] = self.service_type.to_alipay_dict()
@@ -93,6 +106,8 @@ class CommunityService(object):
             o.daily_start = d['daily_start']
         if 'out_bill_url' in d:
             o.out_bill_url = d['out_bill_url']
+        if 'prepay_enabled' in d:
+            o.prepay_enabled = d['prepay_enabled']
         if 'service_type' in d:
             o.service_type = d['service_type']
         return o

@@ -20,6 +20,7 @@ class AlipayTradeSubscriptionCreateModel(object):
         self._metadata = None
         self._pay_amount = None
         self._scheduled_effective_time = None
+        self._smid = None
         self._subscribe_title = None
         self._trial_desc = None
         self._trial_period_days = None
@@ -108,6 +109,13 @@ class AlipayTradeSubscriptionCreateModel(object):
     def scheduled_effective_time(self, value):
         self._scheduled_effective_time = value
     @property
+    def smid(self):
+        return self._smid
+
+    @smid.setter
+    def smid(self, value):
+        self._smid = value
+    @property
     def subscribe_title(self):
         return self._subscribe_title
 
@@ -192,6 +200,11 @@ class AlipayTradeSubscriptionCreateModel(object):
                 params['scheduled_effective_time'] = self.scheduled_effective_time.to_alipay_dict()
             else:
                 params['scheduled_effective_time'] = self.scheduled_effective_time
+        if self.smid:
+            if hasattr(self.smid, 'to_alipay_dict'):
+                params['smid'] = self.smid.to_alipay_dict()
+            else:
+                params['smid'] = self.smid
         if self.subscribe_title:
             if hasattr(self.subscribe_title, 'to_alipay_dict'):
                 params['subscribe_title'] = self.subscribe_title.to_alipay_dict()
@@ -236,6 +249,8 @@ class AlipayTradeSubscriptionCreateModel(object):
             o.pay_amount = d['pay_amount']
         if 'scheduled_effective_time' in d:
             o.scheduled_effective_time = d['scheduled_effective_time']
+        if 'smid' in d:
+            o.smid = d['smid']
         if 'subscribe_title' in d:
             o.subscribe_title = d['subscribe_title']
         if 'trial_desc' in d:

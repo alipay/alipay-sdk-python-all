@@ -10,6 +10,7 @@ class AlipayTradeOrderPayResponse(AlipayResponse):
     def __init__(self):
         super(AlipayTradeOrderPayResponse, self).__init__()
         self._async_payment_mode = None
+        self._credit_pay_mode = None
         self._fulfillment_amount = None
         self._gmt_payment = None
         self._out_request_no = None
@@ -24,6 +25,13 @@ class AlipayTradeOrderPayResponse(AlipayResponse):
     @async_payment_mode.setter
     def async_payment_mode(self, value):
         self._async_payment_mode = value
+    @property
+    def credit_pay_mode(self):
+        return self._credit_pay_mode
+
+    @credit_pay_mode.setter
+    def credit_pay_mode(self, value):
+        self._credit_pay_mode = value
     @property
     def fulfillment_amount(self):
         return self._fulfillment_amount
@@ -71,6 +79,8 @@ class AlipayTradeOrderPayResponse(AlipayResponse):
         response = super(AlipayTradeOrderPayResponse, self).parse_response_content(response_content)
         if 'async_payment_mode' in response:
             self.async_payment_mode = response['async_payment_mode']
+        if 'credit_pay_mode' in response:
+            self.credit_pay_mode = response['credit_pay_mode']
         if 'fulfillment_amount' in response:
             self.fulfillment_amount = response['fulfillment_amount']
         if 'gmt_payment' in response:

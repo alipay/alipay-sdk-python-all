@@ -8,6 +8,7 @@ from alipay.aop.api.constant.ParamConstants import *
 class VoucherSendRuleInfo(object):
 
     def __init__(self):
+        self._crowd_code_list = None
         self._max_quantity_by_day = None
         self._natural_person_limit = None
         self._phone_number_limit = None
@@ -22,6 +23,16 @@ class VoucherSendRuleInfo(object):
         self._quantity_week_limit_per_user = None
         self._real_name_limit = None
 
+    @property
+    def crowd_code_list(self):
+        return self._crowd_code_list
+
+    @crowd_code_list.setter
+    def crowd_code_list(self, value):
+        if isinstance(value, list):
+            self._crowd_code_list = list()
+            for i in value:
+                self._crowd_code_list.append(i)
     @property
     def max_quantity_by_day(self):
         return self._max_quantity_by_day
@@ -117,6 +128,16 @@ class VoucherSendRuleInfo(object):
 
     def to_alipay_dict(self):
         params = dict()
+        if self.crowd_code_list:
+            if isinstance(self.crowd_code_list, list):
+                for i in range(0, len(self.crowd_code_list)):
+                    element = self.crowd_code_list[i]
+                    if hasattr(element, 'to_alipay_dict'):
+                        self.crowd_code_list[i] = element.to_alipay_dict()
+            if hasattr(self.crowd_code_list, 'to_alipay_dict'):
+                params['crowd_code_list'] = self.crowd_code_list.to_alipay_dict()
+            else:
+                params['crowd_code_list'] = self.crowd_code_list
         if self.max_quantity_by_day:
             if hasattr(self.max_quantity_by_day, 'to_alipay_dict'):
                 params['max_quantity_by_day'] = self.max_quantity_by_day.to_alipay_dict()
@@ -189,6 +210,8 @@ class VoucherSendRuleInfo(object):
         if not d:
             return None
         o = VoucherSendRuleInfo()
+        if 'crowd_code_list' in d:
+            o.crowd_code_list = d['crowd_code_list']
         if 'max_quantity_by_day' in d:
             o.max_quantity_by_day = d['max_quantity_by_day']
         if 'natural_person_limit' in d:

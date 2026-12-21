@@ -12,6 +12,7 @@ class RecyclinginvoiceOrderItem(object):
         self._item_category_name = None
         self._item_name = None
         self._item_num = None
+        self._item_spec = None
         self._item_total_amount = None
         self._item_unit = None
         self._item_unit_amount = None
@@ -46,6 +47,13 @@ class RecyclinginvoiceOrderItem(object):
     @item_num.setter
     def item_num(self, value):
         self._item_num = value
+    @property
+    def item_spec(self):
+        return self._item_spec
+
+    @item_spec.setter
+    def item_spec(self, value):
+        self._item_spec = value
     @property
     def item_total_amount(self):
         return self._item_total_amount
@@ -105,6 +113,11 @@ class RecyclinginvoiceOrderItem(object):
                 params['item_num'] = self.item_num.to_alipay_dict()
             else:
                 params['item_num'] = self.item_num
+        if self.item_spec:
+            if hasattr(self.item_spec, 'to_alipay_dict'):
+                params['item_spec'] = self.item_spec.to_alipay_dict()
+            else:
+                params['item_spec'] = self.item_spec
         if self.item_total_amount:
             if hasattr(self.item_total_amount, 'to_alipay_dict'):
                 params['item_total_amount'] = self.item_total_amount.to_alipay_dict()
@@ -145,6 +158,8 @@ class RecyclinginvoiceOrderItem(object):
             o.item_name = d['item_name']
         if 'item_num' in d:
             o.item_num = d['item_num']
+        if 'item_spec' in d:
+            o.item_spec = d['item_spec']
         if 'item_total_amount' in d:
             o.item_total_amount = d['item_total_amount']
         if 'item_unit' in d:

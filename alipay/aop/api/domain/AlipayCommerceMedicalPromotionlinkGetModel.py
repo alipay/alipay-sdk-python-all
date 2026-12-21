@@ -10,6 +10,7 @@ class AlipayCommerceMedicalPromotionlinkGetModel(object):
     def __init__(self):
         self._doctor_id = None
         self._promotion_u_id = None
+        self._provider_code = None
 
     @property
     def doctor_id(self):
@@ -25,6 +26,13 @@ class AlipayCommerceMedicalPromotionlinkGetModel(object):
     @promotion_u_id.setter
     def promotion_u_id(self, value):
         self._promotion_u_id = value
+    @property
+    def provider_code(self):
+        return self._provider_code
+
+    @provider_code.setter
+    def provider_code(self, value):
+        self._provider_code = value
 
 
     def to_alipay_dict(self):
@@ -39,6 +47,11 @@ class AlipayCommerceMedicalPromotionlinkGetModel(object):
                 params['promotion_u_id'] = self.promotion_u_id.to_alipay_dict()
             else:
                 params['promotion_u_id'] = self.promotion_u_id
+        if self.provider_code:
+            if hasattr(self.provider_code, 'to_alipay_dict'):
+                params['provider_code'] = self.provider_code.to_alipay_dict()
+            else:
+                params['provider_code'] = self.provider_code
         return params
 
     @staticmethod
@@ -50,6 +63,8 @@ class AlipayCommerceMedicalPromotionlinkGetModel(object):
             o.doctor_id = d['doctor_id']
         if 'promotion_u_id' in d:
             o.promotion_u_id = d['promotion_u_id']
+        if 'provider_code' in d:
+            o.provider_code = d['provider_code']
         return o
 
 

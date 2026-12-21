@@ -23,6 +23,7 @@ class AlipayCommerceLifeserviceShopCreateModel(object):
         self._qualification_type = None
         self._shop_category = None
         self._shop_category_name = None
+        self._shop_id = None
         self._shop_name = None
         self._shop_type = None
         self._store_address_info = None
@@ -118,6 +119,13 @@ class AlipayCommerceLifeserviceShopCreateModel(object):
     @shop_category_name.setter
     def shop_category_name(self, value):
         self._shop_category_name = value
+    @property
+    def shop_id(self):
+        return self._shop_id
+
+    @shop_id.setter
+    def shop_id(self, value):
+        self._shop_id = value
     @property
     def shop_name(self):
         return self._shop_name
@@ -220,6 +228,11 @@ class AlipayCommerceLifeserviceShopCreateModel(object):
                 params['shop_category_name'] = self.shop_category_name.to_alipay_dict()
             else:
                 params['shop_category_name'] = self.shop_category_name
+        if self.shop_id:
+            if hasattr(self.shop_id, 'to_alipay_dict'):
+                params['shop_id'] = self.shop_id.to_alipay_dict()
+            else:
+                params['shop_id'] = self.shop_id
         if self.shop_name:
             if hasattr(self.shop_name, 'to_alipay_dict'):
                 params['shop_name'] = self.shop_name.to_alipay_dict()
@@ -274,6 +287,8 @@ class AlipayCommerceLifeserviceShopCreateModel(object):
             o.shop_category = d['shop_category']
         if 'shop_category_name' in d:
             o.shop_category_name = d['shop_category_name']
+        if 'shop_id' in d:
+            o.shop_id = d['shop_id']
         if 'shop_name' in d:
             o.shop_name = d['shop_name']
         if 'shop_type' in d:

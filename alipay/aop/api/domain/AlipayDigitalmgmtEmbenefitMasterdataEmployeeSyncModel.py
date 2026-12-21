@@ -15,6 +15,7 @@ class AlipayDigitalmgmtEmbenefitMasterdataEmployeeSyncModel(object):
         self._data_list = None
         self._identity_type = None
         self._login_id = None
+        self._sub_tenant_code = None
 
     @property
     def alipay_open_id(self):
@@ -64,6 +65,13 @@ class AlipayDigitalmgmtEmbenefitMasterdataEmployeeSyncModel(object):
     @login_id.setter
     def login_id(self, value):
         self._login_id = value
+    @property
+    def sub_tenant_code(self):
+        return self._sub_tenant_code
+
+    @sub_tenant_code.setter
+    def sub_tenant_code(self, value):
+        self._sub_tenant_code = value
 
 
     def to_alipay_dict(self):
@@ -103,6 +111,11 @@ class AlipayDigitalmgmtEmbenefitMasterdataEmployeeSyncModel(object):
                 params['login_id'] = self.login_id.to_alipay_dict()
             else:
                 params['login_id'] = self.login_id
+        if self.sub_tenant_code:
+            if hasattr(self.sub_tenant_code, 'to_alipay_dict'):
+                params['sub_tenant_code'] = self.sub_tenant_code.to_alipay_dict()
+            else:
+                params['sub_tenant_code'] = self.sub_tenant_code
         return params
 
     @staticmethod
@@ -122,6 +135,8 @@ class AlipayDigitalmgmtEmbenefitMasterdataEmployeeSyncModel(object):
             o.identity_type = d['identity_type']
         if 'login_id' in d:
             o.login_id = d['login_id']
+        if 'sub_tenant_code' in d:
+            o.sub_tenant_code = d['sub_tenant_code']
         return o
 
 

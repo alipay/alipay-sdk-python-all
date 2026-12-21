@@ -10,6 +10,7 @@ class AlipayAipayNowpayChargeInitializeModel(object):
 
     def __init__(self):
         self._callback_url = None
+        self._commission_enabled = None
         self._external_owner_id = None
         self._out_product_id = None
         self._pricing_mode_list = None
@@ -24,6 +25,13 @@ class AlipayAipayNowpayChargeInitializeModel(object):
     @callback_url.setter
     def callback_url(self, value):
         self._callback_url = value
+    @property
+    def commission_enabled(self):
+        return self._commission_enabled
+
+    @commission_enabled.setter
+    def commission_enabled(self, value):
+        self._commission_enabled = value
     @property
     def external_owner_id(self):
         return self._external_owner_id
@@ -81,6 +89,11 @@ class AlipayAipayNowpayChargeInitializeModel(object):
                 params['callback_url'] = self.callback_url.to_alipay_dict()
             else:
                 params['callback_url'] = self.callback_url
+        if self.commission_enabled:
+            if hasattr(self.commission_enabled, 'to_alipay_dict'):
+                params['commission_enabled'] = self.commission_enabled.to_alipay_dict()
+            else:
+                params['commission_enabled'] = self.commission_enabled
         if self.external_owner_id:
             if hasattr(self.external_owner_id, 'to_alipay_dict'):
                 params['external_owner_id'] = self.external_owner_id.to_alipay_dict()
@@ -125,6 +138,8 @@ class AlipayAipayNowpayChargeInitializeModel(object):
         o = AlipayAipayNowpayChargeInitializeModel()
         if 'callback_url' in d:
             o.callback_url = d['callback_url']
+        if 'commission_enabled' in d:
+            o.commission_enabled = d['commission_enabled']
         if 'external_owner_id' in d:
             o.external_owner_id = d['external_owner_id']
         if 'out_product_id' in d:

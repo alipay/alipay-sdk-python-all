@@ -3,6 +3,7 @@
 import json
 
 from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.domain.BeneficiaryUserInfo import BeneficiaryUserInfo
 from alipay.aop.api.domain.ServiceItemRestrictRule import ServiceItemRestrictRule
 from alipay.aop.api.domain.SubUserInfo import SubUserInfo
 
@@ -10,6 +11,7 @@ from alipay.aop.api.domain.SubUserInfo import SubUserInfo
 class AlipayCommerceMedicalServicepackageGrantbyphonenoCreateModel(object):
 
     def __init__(self):
+        self._beneficiary_user_info_list = None
         self._cert_no = None
         self._cert_type = None
         self._effect_days = None
@@ -25,6 +27,19 @@ class AlipayCommerceMedicalServicepackageGrantbyphonenoCreateModel(object):
         self._user_id = None
         self._user_start_time = None
 
+    @property
+    def beneficiary_user_info_list(self):
+        return self._beneficiary_user_info_list
+
+    @beneficiary_user_info_list.setter
+    def beneficiary_user_info_list(self, value):
+        if isinstance(value, list):
+            self._beneficiary_user_info_list = list()
+            for i in value:
+                if isinstance(i, BeneficiaryUserInfo):
+                    self._beneficiary_user_info_list.append(i)
+                else:
+                    self._beneficiary_user_info_list.append(BeneficiaryUserInfo.from_alipay_dict(i))
     @property
     def cert_no(self):
         return self._cert_no
@@ -136,6 +151,16 @@ class AlipayCommerceMedicalServicepackageGrantbyphonenoCreateModel(object):
 
     def to_alipay_dict(self):
         params = dict()
+        if self.beneficiary_user_info_list:
+            if isinstance(self.beneficiary_user_info_list, list):
+                for i in range(0, len(self.beneficiary_user_info_list)):
+                    element = self.beneficiary_user_info_list[i]
+                    if hasattr(element, 'to_alipay_dict'):
+                        self.beneficiary_user_info_list[i] = element.to_alipay_dict()
+            if hasattr(self.beneficiary_user_info_list, 'to_alipay_dict'):
+                params['beneficiary_user_info_list'] = self.beneficiary_user_info_list.to_alipay_dict()
+            else:
+                params['beneficiary_user_info_list'] = self.beneficiary_user_info_list
         if self.cert_no:
             if hasattr(self.cert_no, 'to_alipay_dict'):
                 params['cert_no'] = self.cert_no.to_alipay_dict()
@@ -218,6 +243,8 @@ class AlipayCommerceMedicalServicepackageGrantbyphonenoCreateModel(object):
         if not d:
             return None
         o = AlipayCommerceMedicalServicepackageGrantbyphonenoCreateModel()
+        if 'beneficiary_user_info_list' in d:
+            o.beneficiary_user_info_list = d['beneficiary_user_info_list']
         if 'cert_no' in d:
             o.cert_no = d['cert_no']
         if 'cert_type' in d:

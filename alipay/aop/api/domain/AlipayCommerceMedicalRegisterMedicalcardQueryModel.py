@@ -8,15 +8,32 @@ from alipay.aop.api.constant.ParamConstants import *
 class AlipayCommerceMedicalRegisterMedicalcardQueryModel(object):
 
     def __init__(self):
+        self._card_no = None
+        self._card_type = None
         self._channel = None
         self._hospital_id = None
         self._isv_code = None
         self._open_id = None
         self._patient_id = None
+        self._patient_name = None
         self._platform_code = None
         self._scene_code = None
         self._user_id = None
 
+    @property
+    def card_no(self):
+        return self._card_no
+
+    @card_no.setter
+    def card_no(self, value):
+        self._card_no = value
+    @property
+    def card_type(self):
+        return self._card_type
+
+    @card_type.setter
+    def card_type(self, value):
+        self._card_type = value
     @property
     def channel(self):
         return self._channel
@@ -53,6 +70,13 @@ class AlipayCommerceMedicalRegisterMedicalcardQueryModel(object):
     def patient_id(self, value):
         self._patient_id = value
     @property
+    def patient_name(self):
+        return self._patient_name
+
+    @patient_name.setter
+    def patient_name(self, value):
+        self._patient_name = value
+    @property
     def platform_code(self):
         return self._platform_code
 
@@ -77,6 +101,16 @@ class AlipayCommerceMedicalRegisterMedicalcardQueryModel(object):
 
     def to_alipay_dict(self):
         params = dict()
+        if self.card_no:
+            if hasattr(self.card_no, 'to_alipay_dict'):
+                params['card_no'] = self.card_no.to_alipay_dict()
+            else:
+                params['card_no'] = self.card_no
+        if self.card_type:
+            if hasattr(self.card_type, 'to_alipay_dict'):
+                params['card_type'] = self.card_type.to_alipay_dict()
+            else:
+                params['card_type'] = self.card_type
         if self.channel:
             if hasattr(self.channel, 'to_alipay_dict'):
                 params['channel'] = self.channel.to_alipay_dict()
@@ -102,6 +136,11 @@ class AlipayCommerceMedicalRegisterMedicalcardQueryModel(object):
                 params['patient_id'] = self.patient_id.to_alipay_dict()
             else:
                 params['patient_id'] = self.patient_id
+        if self.patient_name:
+            if hasattr(self.patient_name, 'to_alipay_dict'):
+                params['patient_name'] = self.patient_name.to_alipay_dict()
+            else:
+                params['patient_name'] = self.patient_name
         if self.platform_code:
             if hasattr(self.platform_code, 'to_alipay_dict'):
                 params['platform_code'] = self.platform_code.to_alipay_dict()
@@ -124,6 +163,10 @@ class AlipayCommerceMedicalRegisterMedicalcardQueryModel(object):
         if not d:
             return None
         o = AlipayCommerceMedicalRegisterMedicalcardQueryModel()
+        if 'card_no' in d:
+            o.card_no = d['card_no']
+        if 'card_type' in d:
+            o.card_type = d['card_type']
         if 'channel' in d:
             o.channel = d['channel']
         if 'hospital_id' in d:
@@ -134,6 +177,8 @@ class AlipayCommerceMedicalRegisterMedicalcardQueryModel(object):
             o.open_id = d['open_id']
         if 'patient_id' in d:
             o.patient_id = d['patient_id']
+        if 'patient_name' in d:
+            o.patient_name = d['patient_name']
         if 'platform_code' in d:
             o.platform_code = d['platform_code']
         if 'scene_code' in d:

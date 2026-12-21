@@ -12,6 +12,8 @@ class IndustryInvoiceRefinedOilGasStation(object):
         self._gas_card_invoice_no_list = None
         self._gas_card_invoice_stage = None
         self._gas_station_list = None
+        self._summary_end_date = None
+        self._summary_start_date = None
 
     @property
     def gas_card_invoice_no_list(self):
@@ -43,6 +45,20 @@ class IndustryInvoiceRefinedOilGasStation(object):
                     self._gas_station_list.append(i)
                 else:
                     self._gas_station_list.append(IndustryInvoiceGasStationInfo.from_alipay_dict(i))
+    @property
+    def summary_end_date(self):
+        return self._summary_end_date
+
+    @summary_end_date.setter
+    def summary_end_date(self, value):
+        self._summary_end_date = value
+    @property
+    def summary_start_date(self):
+        return self._summary_start_date
+
+    @summary_start_date.setter
+    def summary_start_date(self, value):
+        self._summary_start_date = value
 
 
     def to_alipay_dict(self):
@@ -72,6 +88,16 @@ class IndustryInvoiceRefinedOilGasStation(object):
                 params['gas_station_list'] = self.gas_station_list.to_alipay_dict()
             else:
                 params['gas_station_list'] = self.gas_station_list
+        if self.summary_end_date:
+            if hasattr(self.summary_end_date, 'to_alipay_dict'):
+                params['summary_end_date'] = self.summary_end_date.to_alipay_dict()
+            else:
+                params['summary_end_date'] = self.summary_end_date
+        if self.summary_start_date:
+            if hasattr(self.summary_start_date, 'to_alipay_dict'):
+                params['summary_start_date'] = self.summary_start_date.to_alipay_dict()
+            else:
+                params['summary_start_date'] = self.summary_start_date
         return params
 
     @staticmethod
@@ -85,6 +111,10 @@ class IndustryInvoiceRefinedOilGasStation(object):
             o.gas_card_invoice_stage = d['gas_card_invoice_stage']
         if 'gas_station_list' in d:
             o.gas_station_list = d['gas_station_list']
+        if 'summary_end_date' in d:
+            o.summary_end_date = d['summary_end_date']
+        if 'summary_start_date' in d:
+            o.summary_start_date = d['summary_start_date']
         return o
 
 

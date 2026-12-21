@@ -27,6 +27,7 @@ class AlipayCommerceEcIndustryinvoiceInvoiceapplyQueryResponse(AlipayResponse):
         self._invoice_amount_without_tax = None
         self._invoice_apply_id = None
         self._invoice_date = None
+        self._invoice_delivery_url = None
         self._invoice_fail_code = None
         self._invoice_fail_desc = None
         self._invoice_item_list = None
@@ -151,6 +152,13 @@ class AlipayCommerceEcIndustryinvoiceInvoiceapplyQueryResponse(AlipayResponse):
     @invoice_date.setter
     def invoice_date(self, value):
         self._invoice_date = value
+    @property
+    def invoice_delivery_url(self):
+        return self._invoice_delivery_url
+
+    @invoice_delivery_url.setter
+    def invoice_delivery_url(self, value):
+        self._invoice_delivery_url = value
     @property
     def invoice_fail_code(self):
         return self._invoice_fail_code
@@ -383,6 +391,8 @@ class AlipayCommerceEcIndustryinvoiceInvoiceapplyQueryResponse(AlipayResponse):
             self.invoice_apply_id = response['invoice_apply_id']
         if 'invoice_date' in response:
             self.invoice_date = response['invoice_date']
+        if 'invoice_delivery_url' in response:
+            self.invoice_delivery_url = response['invoice_delivery_url']
         if 'invoice_fail_code' in response:
             self.invoice_fail_code = response['invoice_fail_code']
         if 'invoice_fail_desc' in response:

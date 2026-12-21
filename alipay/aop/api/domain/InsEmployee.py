@@ -12,10 +12,14 @@ class InsEmployee(object):
         self._cert_no = None
         self._cert_type = None
         self._job = None
+        self._job_code = None
         self._job_level = None
         self._out_employee_biz_no = None
         self._out_employee_id = None
         self._phone = None
+        self._position_level_one = None
+        self._position_level_three = None
+        self._position_level_two = None
 
     @property
     def cert_name(self):
@@ -46,6 +50,13 @@ class InsEmployee(object):
     def job(self, value):
         self._job = value
     @property
+    def job_code(self):
+        return self._job_code
+
+    @job_code.setter
+    def job_code(self, value):
+        self._job_code = value
+    @property
     def job_level(self):
         return self._job_level
 
@@ -73,6 +84,27 @@ class InsEmployee(object):
     @phone.setter
     def phone(self, value):
         self._phone = value
+    @property
+    def position_level_one(self):
+        return self._position_level_one
+
+    @position_level_one.setter
+    def position_level_one(self, value):
+        self._position_level_one = value
+    @property
+    def position_level_three(self):
+        return self._position_level_three
+
+    @position_level_three.setter
+    def position_level_three(self, value):
+        self._position_level_three = value
+    @property
+    def position_level_two(self):
+        return self._position_level_two
+
+    @position_level_two.setter
+    def position_level_two(self, value):
+        self._position_level_two = value
 
 
     def to_alipay_dict(self):
@@ -97,6 +129,11 @@ class InsEmployee(object):
                 params['job'] = self.job.to_alipay_dict()
             else:
                 params['job'] = self.job
+        if self.job_code:
+            if hasattr(self.job_code, 'to_alipay_dict'):
+                params['job_code'] = self.job_code.to_alipay_dict()
+            else:
+                params['job_code'] = self.job_code
         if self.job_level:
             if hasattr(self.job_level, 'to_alipay_dict'):
                 params['job_level'] = self.job_level.to_alipay_dict()
@@ -117,6 +154,21 @@ class InsEmployee(object):
                 params['phone'] = self.phone.to_alipay_dict()
             else:
                 params['phone'] = self.phone
+        if self.position_level_one:
+            if hasattr(self.position_level_one, 'to_alipay_dict'):
+                params['position_level_one'] = self.position_level_one.to_alipay_dict()
+            else:
+                params['position_level_one'] = self.position_level_one
+        if self.position_level_three:
+            if hasattr(self.position_level_three, 'to_alipay_dict'):
+                params['position_level_three'] = self.position_level_three.to_alipay_dict()
+            else:
+                params['position_level_three'] = self.position_level_three
+        if self.position_level_two:
+            if hasattr(self.position_level_two, 'to_alipay_dict'):
+                params['position_level_two'] = self.position_level_two.to_alipay_dict()
+            else:
+                params['position_level_two'] = self.position_level_two
         return params
 
     @staticmethod
@@ -132,6 +184,8 @@ class InsEmployee(object):
             o.cert_type = d['cert_type']
         if 'job' in d:
             o.job = d['job']
+        if 'job_code' in d:
+            o.job_code = d['job_code']
         if 'job_level' in d:
             o.job_level = d['job_level']
         if 'out_employee_biz_no' in d:
@@ -140,6 +194,12 @@ class InsEmployee(object):
             o.out_employee_id = d['out_employee_id']
         if 'phone' in d:
             o.phone = d['phone']
+        if 'position_level_one' in d:
+            o.position_level_one = d['position_level_one']
+        if 'position_level_three' in d:
+            o.position_level_three = d['position_level_three']
+        if 'position_level_two' in d:
+            o.position_level_two = d['position_level_two']
         return o
 
 

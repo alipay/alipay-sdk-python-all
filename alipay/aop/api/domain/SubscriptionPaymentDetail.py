@@ -9,6 +9,8 @@ from alipay.aop.api.domain.SubscriptionBatchRefundDetail import SubscriptionBatc
 class SubscriptionPaymentDetail(object):
 
     def __init__(self):
+        self._balance_available_on = None
+        self._balance_status = None
         self._gmt_occur = None
         self._order_no = None
         self._out_req_no = None
@@ -19,6 +21,20 @@ class SubscriptionPaymentDetail(object):
         self._total_amount = None
         self._trade_no = None
 
+    @property
+    def balance_available_on(self):
+        return self._balance_available_on
+
+    @balance_available_on.setter
+    def balance_available_on(self, value):
+        self._balance_available_on = value
+    @property
+    def balance_status(self):
+        return self._balance_status
+
+    @balance_status.setter
+    def balance_status(self, value):
+        self._balance_status = value
     @property
     def gmt_occur(self):
         return self._gmt_occur
@@ -92,6 +108,16 @@ class SubscriptionPaymentDetail(object):
 
     def to_alipay_dict(self):
         params = dict()
+        if self.balance_available_on:
+            if hasattr(self.balance_available_on, 'to_alipay_dict'):
+                params['balance_available_on'] = self.balance_available_on.to_alipay_dict()
+            else:
+                params['balance_available_on'] = self.balance_available_on
+        if self.balance_status:
+            if hasattr(self.balance_status, 'to_alipay_dict'):
+                params['balance_status'] = self.balance_status.to_alipay_dict()
+            else:
+                params['balance_status'] = self.balance_status
         if self.gmt_occur:
             if hasattr(self.gmt_occur, 'to_alipay_dict'):
                 params['gmt_occur'] = self.gmt_occur.to_alipay_dict()
@@ -149,6 +175,10 @@ class SubscriptionPaymentDetail(object):
         if not d:
             return None
         o = SubscriptionPaymentDetail()
+        if 'balance_available_on' in d:
+            o.balance_available_on = d['balance_available_on']
+        if 'balance_status' in d:
+            o.balance_status = d['balance_status']
         if 'gmt_occur' in d:
             o.gmt_occur = d['gmt_occur']
         if 'order_no' in d:

@@ -16,6 +16,7 @@ class AlipayEbppIndustryCareertrainingOrginfoModifyModel(object):
         self._longitude = None
         self._name = None
         self._phone_no = None
+        self._sub_type = None
         self._type = None
 
     @property
@@ -75,6 +76,13 @@ class AlipayEbppIndustryCareertrainingOrginfoModifyModel(object):
     def phone_no(self, value):
         self._phone_no = value
     @property
+    def sub_type(self):
+        return self._sub_type
+
+    @sub_type.setter
+    def sub_type(self, value):
+        self._sub_type = value
+    @property
     def type(self):
         return self._type
 
@@ -125,6 +133,11 @@ class AlipayEbppIndustryCareertrainingOrginfoModifyModel(object):
                 params['phone_no'] = self.phone_no.to_alipay_dict()
             else:
                 params['phone_no'] = self.phone_no
+        if self.sub_type:
+            if hasattr(self.sub_type, 'to_alipay_dict'):
+                params['sub_type'] = self.sub_type.to_alipay_dict()
+            else:
+                params['sub_type'] = self.sub_type
         if self.type:
             if hasattr(self.type, 'to_alipay_dict'):
                 params['type'] = self.type.to_alipay_dict()
@@ -153,6 +166,8 @@ class AlipayEbppIndustryCareertrainingOrginfoModifyModel(object):
             o.name = d['name']
         if 'phone_no' in d:
             o.phone_no = d['phone_no']
+        if 'sub_type' in d:
+            o.sub_type = d['sub_type']
         if 'type' in d:
             o.type = d['type']
         return o

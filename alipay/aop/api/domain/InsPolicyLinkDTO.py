@@ -11,6 +11,7 @@ class InsPolicyLinkDTO(object):
         self._authed_token = None
         self._authed_url = None
         self._expiration = None
+        self._policy_no = None
         self._policy_status = None
         self._product_code = None
         self._product_icon = None
@@ -38,6 +39,13 @@ class InsPolicyLinkDTO(object):
     @expiration.setter
     def expiration(self, value):
         self._expiration = value
+    @property
+    def policy_no(self):
+        return self._policy_no
+
+    @policy_no.setter
+    def policy_no(self, value):
+        self._policy_no = value
     @property
     def policy_status(self):
         return self._policy_status
@@ -92,6 +100,11 @@ class InsPolicyLinkDTO(object):
                 params['expiration'] = self.expiration.to_alipay_dict()
             else:
                 params['expiration'] = self.expiration
+        if self.policy_no:
+            if hasattr(self.policy_no, 'to_alipay_dict'):
+                params['policy_no'] = self.policy_no.to_alipay_dict()
+            else:
+                params['policy_no'] = self.policy_no
         if self.policy_status:
             if hasattr(self.policy_status, 'to_alipay_dict'):
                 params['policy_status'] = self.policy_status.to_alipay_dict()
@@ -130,6 +143,8 @@ class InsPolicyLinkDTO(object):
             o.authed_url = d['authed_url']
         if 'expiration' in d:
             o.expiration = d['expiration']
+        if 'policy_no' in d:
+            o.policy_no = d['policy_no']
         if 'policy_status' in d:
             o.policy_status = d['policy_status']
         if 'product_code' in d:

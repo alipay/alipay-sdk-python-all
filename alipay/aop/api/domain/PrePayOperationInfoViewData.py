@@ -8,6 +8,8 @@ from alipay.aop.api.constant.ParamConstants import *
 class PrePayOperationInfoViewData(object):
 
     def __init__(self):
+        self._installment_fee_ratio = None
+        self._is_fee_free = None
         self._logo = None
         self._operation_bankcard_type = None
         self._operation_desc = None
@@ -19,6 +21,20 @@ class PrePayOperationInfoViewData(object):
         self._promo_type = None
         self._threshold_amount = None
 
+    @property
+    def installment_fee_ratio(self):
+        return self._installment_fee_ratio
+
+    @installment_fee_ratio.setter
+    def installment_fee_ratio(self, value):
+        self._installment_fee_ratio = value
+    @property
+    def is_fee_free(self):
+        return self._is_fee_free
+
+    @is_fee_free.setter
+    def is_fee_free(self, value):
+        self._is_fee_free = value
     @property
     def logo(self):
         return self._logo
@@ -93,6 +109,16 @@ class PrePayOperationInfoViewData(object):
 
     def to_alipay_dict(self):
         params = dict()
+        if self.installment_fee_ratio:
+            if hasattr(self.installment_fee_ratio, 'to_alipay_dict'):
+                params['installment_fee_ratio'] = self.installment_fee_ratio.to_alipay_dict()
+            else:
+                params['installment_fee_ratio'] = self.installment_fee_ratio
+        if self.is_fee_free:
+            if hasattr(self.is_fee_free, 'to_alipay_dict'):
+                params['is_fee_free'] = self.is_fee_free.to_alipay_dict()
+            else:
+                params['is_fee_free'] = self.is_fee_free
         if self.logo:
             if hasattr(self.logo, 'to_alipay_dict'):
                 params['logo'] = self.logo.to_alipay_dict()
@@ -150,6 +176,10 @@ class PrePayOperationInfoViewData(object):
         if not d:
             return None
         o = PrePayOperationInfoViewData()
+        if 'installment_fee_ratio' in d:
+            o.installment_fee_ratio = d['installment_fee_ratio']
+        if 'is_fee_free' in d:
+            o.is_fee_free = d['is_fee_free']
         if 'logo' in d:
             o.logo = d['logo']
         if 'operation_bankcard_type' in d:

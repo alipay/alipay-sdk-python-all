@@ -4,6 +4,7 @@ import json
 
 from alipay.aop.api.constant.ParamConstants import *
 from alipay.aop.api.domain.FollowupCreateContext import FollowupCreateContext
+from alipay.aop.api.domain.FollowupStrategyJson import FollowupStrategyJson
 
 
 class AlipayCommerceCareerOpenbaseFollowupCreateModel(object):
@@ -16,6 +17,7 @@ class AlipayCommerceCareerOpenbaseFollowupCreateModel(object):
         self._deadline = None
         self._out_biz_no = None
         self._plan_id = None
+        self._strategy_json = None
 
     @property
     def artifact_id(self):
@@ -69,6 +71,16 @@ class AlipayCommerceCareerOpenbaseFollowupCreateModel(object):
     @plan_id.setter
     def plan_id(self, value):
         self._plan_id = value
+    @property
+    def strategy_json(self):
+        return self._strategy_json
+
+    @strategy_json.setter
+    def strategy_json(self, value):
+        if isinstance(value, FollowupStrategyJson):
+            self._strategy_json = value
+        else:
+            self._strategy_json = FollowupStrategyJson.from_alipay_dict(value)
 
 
     def to_alipay_dict(self):
@@ -108,6 +120,11 @@ class AlipayCommerceCareerOpenbaseFollowupCreateModel(object):
                 params['plan_id'] = self.plan_id.to_alipay_dict()
             else:
                 params['plan_id'] = self.plan_id
+        if self.strategy_json:
+            if hasattr(self.strategy_json, 'to_alipay_dict'):
+                params['strategy_json'] = self.strategy_json.to_alipay_dict()
+            else:
+                params['strategy_json'] = self.strategy_json
         return params
 
     @staticmethod
@@ -129,6 +146,8 @@ class AlipayCommerceCareerOpenbaseFollowupCreateModel(object):
             o.out_biz_no = d['out_biz_no']
         if 'plan_id' in d:
             o.plan_id = d['plan_id']
+        if 'strategy_json' in d:
+            o.strategy_json = d['strategy_json']
         return o
 
 

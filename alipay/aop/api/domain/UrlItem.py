@@ -12,6 +12,8 @@ class UrlItem(object):
         self._file_path = None
         self._murl = None
         self._nurl = None
+        self._origin_url = None
+        self._priv_url = None
         self._signed = None
         self._turl = None
         self._url = None
@@ -44,6 +46,20 @@ class UrlItem(object):
     @nurl.setter
     def nurl(self, value):
         self._nurl = value
+    @property
+    def origin_url(self):
+        return self._origin_url
+
+    @origin_url.setter
+    def origin_url(self, value):
+        self._origin_url = value
+    @property
+    def priv_url(self):
+        return self._priv_url
+
+    @priv_url.setter
+    def priv_url(self, value):
+        self._priv_url = value
     @property
     def signed(self):
         return self._signed
@@ -89,6 +105,16 @@ class UrlItem(object):
                 params['nurl'] = self.nurl.to_alipay_dict()
             else:
                 params['nurl'] = self.nurl
+        if self.origin_url:
+            if hasattr(self.origin_url, 'to_alipay_dict'):
+                params['origin_url'] = self.origin_url.to_alipay_dict()
+            else:
+                params['origin_url'] = self.origin_url
+        if self.priv_url:
+            if hasattr(self.priv_url, 'to_alipay_dict'):
+                params['priv_url'] = self.priv_url.to_alipay_dict()
+            else:
+                params['priv_url'] = self.priv_url
         if self.signed:
             if hasattr(self.signed, 'to_alipay_dict'):
                 params['signed'] = self.signed.to_alipay_dict()
@@ -119,6 +145,10 @@ class UrlItem(object):
             o.murl = d['murl']
         if 'nurl' in d:
             o.nurl = d['nurl']
+        if 'origin_url' in d:
+            o.origin_url = d['origin_url']
+        if 'priv_url' in d:
+            o.priv_url = d['priv_url']
         if 'signed' in d:
             o.signed = d['signed']
         if 'turl' in d:

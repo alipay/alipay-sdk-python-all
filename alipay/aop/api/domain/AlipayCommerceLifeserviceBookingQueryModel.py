@@ -11,6 +11,8 @@ class AlipayCommerceLifeserviceBookingQueryModel(object):
         self._booking_end_date = None
         self._booking_ids = None
         self._booking_start_date = None
+        self._main_order_ids = None
+        self._out_main_order_ids = None
         self._page_num = None
         self._page_size = None
         self._phone = None
@@ -41,6 +43,26 @@ class AlipayCommerceLifeserviceBookingQueryModel(object):
     @booking_start_date.setter
     def booking_start_date(self, value):
         self._booking_start_date = value
+    @property
+    def main_order_ids(self):
+        return self._main_order_ids
+
+    @main_order_ids.setter
+    def main_order_ids(self, value):
+        if isinstance(value, list):
+            self._main_order_ids = list()
+            for i in value:
+                self._main_order_ids.append(i)
+    @property
+    def out_main_order_ids(self):
+        return self._out_main_order_ids
+
+    @out_main_order_ids.setter
+    def out_main_order_ids(self, value):
+        if isinstance(value, list):
+            self._out_main_order_ids = list()
+            for i in value:
+                self._out_main_order_ids.append(i)
     @property
     def page_num(self):
         return self._page_num
@@ -103,6 +125,26 @@ class AlipayCommerceLifeserviceBookingQueryModel(object):
                 params['booking_start_date'] = self.booking_start_date.to_alipay_dict()
             else:
                 params['booking_start_date'] = self.booking_start_date
+        if self.main_order_ids:
+            if isinstance(self.main_order_ids, list):
+                for i in range(0, len(self.main_order_ids)):
+                    element = self.main_order_ids[i]
+                    if hasattr(element, 'to_alipay_dict'):
+                        self.main_order_ids[i] = element.to_alipay_dict()
+            if hasattr(self.main_order_ids, 'to_alipay_dict'):
+                params['main_order_ids'] = self.main_order_ids.to_alipay_dict()
+            else:
+                params['main_order_ids'] = self.main_order_ids
+        if self.out_main_order_ids:
+            if isinstance(self.out_main_order_ids, list):
+                for i in range(0, len(self.out_main_order_ids)):
+                    element = self.out_main_order_ids[i]
+                    if hasattr(element, 'to_alipay_dict'):
+                        self.out_main_order_ids[i] = element.to_alipay_dict()
+            if hasattr(self.out_main_order_ids, 'to_alipay_dict'):
+                params['out_main_order_ids'] = self.out_main_order_ids.to_alipay_dict()
+            else:
+                params['out_main_order_ids'] = self.out_main_order_ids
         if self.page_num:
             if hasattr(self.page_num, 'to_alipay_dict'):
                 params['page_num'] = self.page_num.to_alipay_dict()
@@ -146,6 +188,10 @@ class AlipayCommerceLifeserviceBookingQueryModel(object):
             o.booking_ids = d['booking_ids']
         if 'booking_start_date' in d:
             o.booking_start_date = d['booking_start_date']
+        if 'main_order_ids' in d:
+            o.main_order_ids = d['main_order_ids']
+        if 'out_main_order_ids' in d:
+            o.out_main_order_ids = d['out_main_order_ids']
         if 'page_num' in d:
             o.page_num = d['page_num']
         if 'page_size' in d:

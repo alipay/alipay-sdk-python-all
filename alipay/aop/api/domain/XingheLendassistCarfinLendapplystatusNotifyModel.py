@@ -21,6 +21,8 @@ class XingheLendassistCarfinLendapplystatusNotifyModel(object):
         self._credit_list = None
         self._drawdown_list = None
         self._guarantee_inst = None
+        self._joint_loan_desc = None
+        self._joint_loan_flag = None
         self._lend_apply_no = None
         self._mortgage_channel = None
         self._need_change_bind_card = None
@@ -105,6 +107,20 @@ class XingheLendassistCarfinLendapplystatusNotifyModel(object):
             self._guarantee_inst = value
         else:
             self._guarantee_inst = CarfinGuaranteeInst.from_alipay_dict(value)
+    @property
+    def joint_loan_desc(self):
+        return self._joint_loan_desc
+
+    @joint_loan_desc.setter
+    def joint_loan_desc(self, value):
+        self._joint_loan_desc = value
+    @property
+    def joint_loan_flag(self):
+        return self._joint_loan_flag
+
+    @joint_loan_flag.setter
+    def joint_loan_flag(self, value):
+        self._joint_loan_flag = value
     @property
     def lend_apply_no(self):
         return self._lend_apply_no
@@ -266,6 +282,16 @@ class XingheLendassistCarfinLendapplystatusNotifyModel(object):
                 params['guarantee_inst'] = self.guarantee_inst.to_alipay_dict()
             else:
                 params['guarantee_inst'] = self.guarantee_inst
+        if self.joint_loan_desc:
+            if hasattr(self.joint_loan_desc, 'to_alipay_dict'):
+                params['joint_loan_desc'] = self.joint_loan_desc.to_alipay_dict()
+            else:
+                params['joint_loan_desc'] = self.joint_loan_desc
+        if self.joint_loan_flag:
+            if hasattr(self.joint_loan_flag, 'to_alipay_dict'):
+                params['joint_loan_flag'] = self.joint_loan_flag.to_alipay_dict()
+            else:
+                params['joint_loan_flag'] = self.joint_loan_flag
         if self.lend_apply_no:
             if hasattr(self.lend_apply_no, 'to_alipay_dict'):
                 params['lend_apply_no'] = self.lend_apply_no.to_alipay_dict()
@@ -360,6 +386,10 @@ class XingheLendassistCarfinLendapplystatusNotifyModel(object):
             o.drawdown_list = d['drawdown_list']
         if 'guarantee_inst' in d:
             o.guarantee_inst = d['guarantee_inst']
+        if 'joint_loan_desc' in d:
+            o.joint_loan_desc = d['joint_loan_desc']
+        if 'joint_loan_flag' in d:
+            o.joint_loan_flag = d['joint_loan_flag']
         if 'lend_apply_no' in d:
             o.lend_apply_no = d['lend_apply_no']
         if 'mortgage_channel' in d:

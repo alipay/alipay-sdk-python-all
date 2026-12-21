@@ -9,6 +9,7 @@ class AntlawSignOperator(object):
 
     def __init__(self):
         self._cert_type = None
+        self._open_id = None
         self._operator_cert_no = None
         self._operator_name = None
         self._operator_uid = None
@@ -21,6 +22,13 @@ class AntlawSignOperator(object):
     @cert_type.setter
     def cert_type(self, value):
         self._cert_type = value
+    @property
+    def open_id(self):
+        return self._open_id
+
+    @open_id.setter
+    def open_id(self, value):
+        self._open_id = value
     @property
     def operator_cert_no(self):
         return self._operator_cert_no
@@ -58,6 +66,11 @@ class AntlawSignOperator(object):
                 params['cert_type'] = self.cert_type.to_alipay_dict()
             else:
                 params['cert_type'] = self.cert_type
+        if self.open_id:
+            if hasattr(self.open_id, 'to_alipay_dict'):
+                params['open_id'] = self.open_id.to_alipay_dict()
+            else:
+                params['open_id'] = self.open_id
         if self.operator_cert_no:
             if hasattr(self.operator_cert_no, 'to_alipay_dict'):
                 params['operator_cert_no'] = self.operator_cert_no.to_alipay_dict()
@@ -87,6 +100,8 @@ class AntlawSignOperator(object):
         o = AntlawSignOperator()
         if 'cert_type' in d:
             o.cert_type = d['cert_type']
+        if 'open_id' in d:
+            o.open_id = d['open_id']
         if 'operator_cert_no' in d:
             o.operator_cert_no = d['operator_cert_no']
         if 'operator_name' in d:

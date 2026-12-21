@@ -16,6 +16,7 @@ class AlipayDigitalmgmtEmbenefitWelfareUserinfoQueryResponse(AlipayResponse):
         self._has_auth = None
         self._mobile = None
         self._name = None
+        self._sub_tenant_code = None
         self._tag_id = None
         self._tenant_code = None
 
@@ -69,6 +70,13 @@ class AlipayDigitalmgmtEmbenefitWelfareUserinfoQueryResponse(AlipayResponse):
     def name(self, value):
         self._name = value
     @property
+    def sub_tenant_code(self):
+        return self._sub_tenant_code
+
+    @sub_tenant_code.setter
+    def sub_tenant_code(self, value):
+        self._sub_tenant_code = value
+    @property
     def tag_id(self):
         return self._tag_id
 
@@ -99,6 +107,8 @@ class AlipayDigitalmgmtEmbenefitWelfareUserinfoQueryResponse(AlipayResponse):
             self.mobile = response['mobile']
         if 'name' in response:
             self.name = response['name']
+        if 'sub_tenant_code' in response:
+            self.sub_tenant_code = response['sub_tenant_code']
         if 'tag_id' in response:
             self.tag_id = response['tag_id']
         if 'tenant_code' in response:

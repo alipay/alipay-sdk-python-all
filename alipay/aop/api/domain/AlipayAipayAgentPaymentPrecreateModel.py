@@ -14,7 +14,9 @@ class AlipayAipayAgentPaymentPrecreateModel(object):
         self._memo = None
         self._out_trade_no = None
         self._pay_before = None
+        self._resource_url = None
         self._service_id = None
+        self._service_type = None
 
     @property
     def amount(self):
@@ -59,12 +61,26 @@ class AlipayAipayAgentPaymentPrecreateModel(object):
     def pay_before(self, value):
         self._pay_before = value
     @property
+    def resource_url(self):
+        return self._resource_url
+
+    @resource_url.setter
+    def resource_url(self, value):
+        self._resource_url = value
+    @property
     def service_id(self):
         return self._service_id
 
     @service_id.setter
     def service_id(self, value):
         self._service_id = value
+    @property
+    def service_type(self):
+        return self._service_type
+
+    @service_type.setter
+    def service_type(self, value):
+        self._service_type = value
 
 
     def to_alipay_dict(self):
@@ -99,11 +115,21 @@ class AlipayAipayAgentPaymentPrecreateModel(object):
                 params['pay_before'] = self.pay_before.to_alipay_dict()
             else:
                 params['pay_before'] = self.pay_before
+        if self.resource_url:
+            if hasattr(self.resource_url, 'to_alipay_dict'):
+                params['resource_url'] = self.resource_url.to_alipay_dict()
+            else:
+                params['resource_url'] = self.resource_url
         if self.service_id:
             if hasattr(self.service_id, 'to_alipay_dict'):
                 params['service_id'] = self.service_id.to_alipay_dict()
             else:
                 params['service_id'] = self.service_id
+        if self.service_type:
+            if hasattr(self.service_type, 'to_alipay_dict'):
+                params['service_type'] = self.service_type.to_alipay_dict()
+            else:
+                params['service_type'] = self.service_type
         return params
 
     @staticmethod
@@ -123,8 +149,12 @@ class AlipayAipayAgentPaymentPrecreateModel(object):
             o.out_trade_no = d['out_trade_no']
         if 'pay_before' in d:
             o.pay_before = d['pay_before']
+        if 'resource_url' in d:
+            o.resource_url = d['resource_url']
         if 'service_id' in d:
             o.service_id = d['service_id']
+        if 'service_type' in d:
+            o.service_type = d['service_type']
         return o
 
 

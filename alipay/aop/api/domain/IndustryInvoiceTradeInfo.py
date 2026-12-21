@@ -9,6 +9,7 @@ class IndustryInvoiceTradeInfo(object):
 
     def __init__(self):
         self._channel_type = None
+        self._invoice_amount = None
         self._trade_biz_no = None
         self._trade_no = None
         self._trade_product = None
@@ -20,6 +21,13 @@ class IndustryInvoiceTradeInfo(object):
     @channel_type.setter
     def channel_type(self, value):
         self._channel_type = value
+    @property
+    def invoice_amount(self):
+        return self._invoice_amount
+
+    @invoice_amount.setter
+    def invoice_amount(self, value):
+        self._invoice_amount = value
     @property
     def trade_biz_no(self):
         return self._trade_biz_no
@@ -50,6 +58,11 @@ class IndustryInvoiceTradeInfo(object):
                 params['channel_type'] = self.channel_type.to_alipay_dict()
             else:
                 params['channel_type'] = self.channel_type
+        if self.invoice_amount:
+            if hasattr(self.invoice_amount, 'to_alipay_dict'):
+                params['invoice_amount'] = self.invoice_amount.to_alipay_dict()
+            else:
+                params['invoice_amount'] = self.invoice_amount
         if self.trade_biz_no:
             if hasattr(self.trade_biz_no, 'to_alipay_dict'):
                 params['trade_biz_no'] = self.trade_biz_no.to_alipay_dict()
@@ -74,6 +87,8 @@ class IndustryInvoiceTradeInfo(object):
         o = IndustryInvoiceTradeInfo()
         if 'channel_type' in d:
             o.channel_type = d['channel_type']
+        if 'invoice_amount' in d:
+            o.invoice_amount = d['invoice_amount']
         if 'trade_biz_no' in d:
             o.trade_biz_no = d['trade_biz_no']
         if 'trade_no' in d:

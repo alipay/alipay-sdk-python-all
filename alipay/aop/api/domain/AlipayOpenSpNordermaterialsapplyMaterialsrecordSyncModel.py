@@ -17,6 +17,7 @@ class AlipayOpenSpNordermaterialsapplyMaterialsrecordSyncModel(object):
         self._materials_info = None
         self._merchant_name = None
         self._order_app_id = None
+        self._out_door_pic_file_id = None
         self._province = None
         self._rebate_pid = None
         self._shop_biz_id = None
@@ -89,6 +90,13 @@ class AlipayOpenSpNordermaterialsapplyMaterialsrecordSyncModel(object):
     @order_app_id.setter
     def order_app_id(self, value):
         self._order_app_id = value
+    @property
+    def out_door_pic_file_id(self):
+        return self._out_door_pic_file_id
+
+    @out_door_pic_file_id.setter
+    def out_door_pic_file_id(self, value):
+        self._out_door_pic_file_id = value
     @property
     def province(self):
         return self._province
@@ -185,6 +193,11 @@ class AlipayOpenSpNordermaterialsapplyMaterialsrecordSyncModel(object):
                 params['order_app_id'] = self.order_app_id.to_alipay_dict()
             else:
                 params['order_app_id'] = self.order_app_id
+        if self.out_door_pic_file_id:
+            if hasattr(self.out_door_pic_file_id, 'to_alipay_dict'):
+                params['out_door_pic_file_id'] = self.out_door_pic_file_id.to_alipay_dict()
+            else:
+                params['out_door_pic_file_id'] = self.out_door_pic_file_id
         if self.province:
             if hasattr(self.province, 'to_alipay_dict'):
                 params['province'] = self.province.to_alipay_dict()
@@ -238,6 +251,8 @@ class AlipayOpenSpNordermaterialsapplyMaterialsrecordSyncModel(object):
             o.merchant_name = d['merchant_name']
         if 'order_app_id' in d:
             o.order_app_id = d['order_app_id']
+        if 'out_door_pic_file_id' in d:
+            o.out_door_pic_file_id = d['out_door_pic_file_id']
         if 'province' in d:
             o.province = d['province']
         if 'rebate_pid' in d:

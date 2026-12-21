@@ -9,6 +9,8 @@ from alipay.aop.api.domain.RightInfo import RightInfo
 class SpecialtyDiseasePackage(object):
 
     def __init__(self):
+        self._delivery_method = None
+        self._doctor_team_id = None
         self._fulfillment_valid_days = None
         self._items = None
         self._lead_doctor_id = None
@@ -19,6 +21,20 @@ class SpecialtyDiseasePackage(object):
         self._service_package_name = None
         self._service_package_price = None
 
+    @property
+    def delivery_method(self):
+        return self._delivery_method
+
+    @delivery_method.setter
+    def delivery_method(self, value):
+        self._delivery_method = value
+    @property
+    def doctor_team_id(self):
+        return self._doctor_team_id
+
+    @doctor_team_id.setter
+    def doctor_team_id(self, value):
+        self._doctor_team_id = value
     @property
     def fulfillment_valid_days(self):
         return self._fulfillment_valid_days
@@ -92,6 +108,16 @@ class SpecialtyDiseasePackage(object):
 
     def to_alipay_dict(self):
         params = dict()
+        if self.delivery_method:
+            if hasattr(self.delivery_method, 'to_alipay_dict'):
+                params['delivery_method'] = self.delivery_method.to_alipay_dict()
+            else:
+                params['delivery_method'] = self.delivery_method
+        if self.doctor_team_id:
+            if hasattr(self.doctor_team_id, 'to_alipay_dict'):
+                params['doctor_team_id'] = self.doctor_team_id.to_alipay_dict()
+            else:
+                params['doctor_team_id'] = self.doctor_team_id
         if self.fulfillment_valid_days:
             if hasattr(self.fulfillment_valid_days, 'to_alipay_dict'):
                 params['fulfillment_valid_days'] = self.fulfillment_valid_days.to_alipay_dict()
@@ -149,6 +175,10 @@ class SpecialtyDiseasePackage(object):
         if not d:
             return None
         o = SpecialtyDiseasePackage()
+        if 'delivery_method' in d:
+            o.delivery_method = d['delivery_method']
+        if 'doctor_team_id' in d:
+            o.doctor_team_id = d['doctor_team_id']
         if 'fulfillment_valid_days' in d:
             o.fulfillment_valid_days = d['fulfillment_valid_days']
         if 'items' in d:

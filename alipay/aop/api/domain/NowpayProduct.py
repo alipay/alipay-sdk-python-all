@@ -9,6 +9,7 @@ from alipay.aop.api.domain.PricingModeForList import PricingModeForList
 class NowpayProduct(object):
 
     def __init__(self):
+        self._commission_enabled = None
         self._gmt_create = None
         self._gmt_modified = None
         self._out_product_id = None
@@ -20,6 +21,13 @@ class NowpayProduct(object):
         self._product_url = None
         self._record_status = None
 
+    @property
+    def commission_enabled(self):
+        return self._commission_enabled
+
+    @commission_enabled.setter
+    def commission_enabled(self, value):
+        self._commission_enabled = value
     @property
     def gmt_create(self):
         return self._gmt_create
@@ -100,6 +108,11 @@ class NowpayProduct(object):
 
     def to_alipay_dict(self):
         params = dict()
+        if self.commission_enabled:
+            if hasattr(self.commission_enabled, 'to_alipay_dict'):
+                params['commission_enabled'] = self.commission_enabled.to_alipay_dict()
+            else:
+                params['commission_enabled'] = self.commission_enabled
         if self.gmt_create:
             if hasattr(self.gmt_create, 'to_alipay_dict'):
                 params['gmt_create'] = self.gmt_create.to_alipay_dict()
@@ -162,6 +175,8 @@ class NowpayProduct(object):
         if not d:
             return None
         o = NowpayProduct()
+        if 'commission_enabled' in d:
+            o.commission_enabled = d['commission_enabled']
         if 'gmt_create' in d:
             o.gmt_create = d['gmt_create']
         if 'gmt_modified' in d:

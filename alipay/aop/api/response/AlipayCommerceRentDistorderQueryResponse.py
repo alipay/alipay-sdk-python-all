@@ -32,6 +32,7 @@ class AlipayCommerceRentDistorderQueryResponse(AlipayResponse):
         self._fund_deposit_amount = None
         self._items = None
         self._logistics_info = None
+        self._merchant_memo = None
         self._pay_time = None
         self._rent_plan_info = None
         self._return_address = None
@@ -171,6 +172,13 @@ class AlipayCommerceRentDistorderQueryResponse(AlipayResponse):
         else:
             self._logistics_info = DistLogisticsInfoDTO.from_alipay_dict(value)
     @property
+    def merchant_memo(self):
+        return self._merchant_memo
+
+    @merchant_memo.setter
+    def merchant_memo(self, value):
+        self._merchant_memo = value
+    @property
     def pay_time(self):
         return self._pay_time
 
@@ -258,6 +266,8 @@ class AlipayCommerceRentDistorderQueryResponse(AlipayResponse):
             self.items = response['items']
         if 'logistics_info' in response:
             self.logistics_info = response['logistics_info']
+        if 'merchant_memo' in response:
+            self.merchant_memo = response['merchant_memo']
         if 'pay_time' in response:
             self.pay_time = response['pay_time']
         if 'rent_plan_info' in response:

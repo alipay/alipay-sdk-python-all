@@ -10,6 +10,7 @@ class AlipayTradeProductQueryModel(object):
     def __init__(self):
         self._product_id = None
         self._query_options = None
+        self._smid = None
 
     @property
     def product_id(self):
@@ -28,6 +29,13 @@ class AlipayTradeProductQueryModel(object):
             self._query_options = list()
             for i in value:
                 self._query_options.append(i)
+    @property
+    def smid(self):
+        return self._smid
+
+    @smid.setter
+    def smid(self, value):
+        self._smid = value
 
 
     def to_alipay_dict(self):
@@ -47,6 +55,11 @@ class AlipayTradeProductQueryModel(object):
                 params['query_options'] = self.query_options.to_alipay_dict()
             else:
                 params['query_options'] = self.query_options
+        if self.smid:
+            if hasattr(self.smid, 'to_alipay_dict'):
+                params['smid'] = self.smid.to_alipay_dict()
+            else:
+                params['smid'] = self.smid
         return params
 
     @staticmethod
@@ -58,6 +71,8 @@ class AlipayTradeProductQueryModel(object):
             o.product_id = d['product_id']
         if 'query_options' in d:
             o.query_options = d['query_options']
+        if 'smid' in d:
+            o.smid = d['smid']
         return o
 
 

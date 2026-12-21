@@ -14,6 +14,8 @@ class AlipayTradeSaasBankverifyQueryResponse(AlipayResponse):
         self._bank_verify_order_no = None
         self._branch_bank_code = None
         self._branch_bank_name = None
+        self._credit_code = None
+        self._enterprise_name = None
         self._out_request_no = None
         self._root_bank_name = None
         self._status = None
@@ -55,6 +57,20 @@ class AlipayTradeSaasBankverifyQueryResponse(AlipayResponse):
     @branch_bank_name.setter
     def branch_bank_name(self, value):
         self._branch_bank_name = value
+    @property
+    def credit_code(self):
+        return self._credit_code
+
+    @credit_code.setter
+    def credit_code(self, value):
+        self._credit_code = value
+    @property
+    def enterprise_name(self):
+        return self._enterprise_name
+
+    @enterprise_name.setter
+    def enterprise_name(self, value):
+        self._enterprise_name = value
     @property
     def out_request_no(self):
         return self._out_request_no
@@ -103,6 +119,10 @@ class AlipayTradeSaasBankverifyQueryResponse(AlipayResponse):
             self.branch_bank_code = response['branch_bank_code']
         if 'branch_bank_name' in response:
             self.branch_bank_name = response['branch_bank_name']
+        if 'credit_code' in response:
+            self.credit_code = response['credit_code']
+        if 'enterprise_name' in response:
+            self.enterprise_name = response['enterprise_name']
         if 'out_request_no' in response:
             self.out_request_no = response['out_request_no']
         if 'root_bank_name' in response:

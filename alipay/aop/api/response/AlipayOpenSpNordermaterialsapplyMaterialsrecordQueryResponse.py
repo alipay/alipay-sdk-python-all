@@ -9,12 +9,28 @@ class AlipayOpenSpNordermaterialsapplyMaterialsrecordQueryResponse(AlipayRespons
 
     def __init__(self):
         super(AlipayOpenSpNordermaterialsapplyMaterialsrecordQueryResponse, self).__init__()
+        self._leads_fail_reason = None
+        self._leads_status = None
         self._record_id = None
         self._reject_reason = None
         self._remain_retry_count = None
         self._shop_biz_id = None
         self._status = None
 
+    @property
+    def leads_fail_reason(self):
+        return self._leads_fail_reason
+
+    @leads_fail_reason.setter
+    def leads_fail_reason(self, value):
+        self._leads_fail_reason = value
+    @property
+    def leads_status(self):
+        return self._leads_status
+
+    @leads_status.setter
+    def leads_status(self, value):
+        self._leads_status = value
     @property
     def record_id(self):
         return self._record_id
@@ -53,6 +69,10 @@ class AlipayOpenSpNordermaterialsapplyMaterialsrecordQueryResponse(AlipayRespons
 
     def parse_response_content(self, response_content):
         response = super(AlipayOpenSpNordermaterialsapplyMaterialsrecordQueryResponse, self).parse_response_content(response_content)
+        if 'leads_fail_reason' in response:
+            self.leads_fail_reason = response['leads_fail_reason']
+        if 'leads_status' in response:
+            self.leads_status = response['leads_status']
         if 'record_id' in response:
             self.record_id = response['record_id']
         if 'reject_reason' in response:

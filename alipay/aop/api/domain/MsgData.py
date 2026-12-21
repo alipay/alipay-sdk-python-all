@@ -9,6 +9,7 @@ from alipay.aop.api.domain.RedirectUrlParam import RedirectUrlParam
 class MsgData(object):
 
     def __init__(self):
+        self._active_user_status = None
         self._consultation_order_id = None
         self._consultation_time = None
         self._doctor_id = None
@@ -30,6 +31,13 @@ class MsgData(object):
         self._service_package_name = None
         self._user_id = None
 
+    @property
+    def active_user_status(self):
+        return self._active_user_status
+
+    @active_user_status.setter
+    def active_user_status(self, value):
+        self._active_user_status = value
     @property
     def consultation_order_id(self):
         return self._consultation_order_id
@@ -177,6 +185,11 @@ class MsgData(object):
 
     def to_alipay_dict(self):
         params = dict()
+        if self.active_user_status:
+            if hasattr(self.active_user_status, 'to_alipay_dict'):
+                params['active_user_status'] = self.active_user_status.to_alipay_dict()
+            else:
+                params['active_user_status'] = self.active_user_status
         if self.consultation_order_id:
             if hasattr(self.consultation_order_id, 'to_alipay_dict'):
                 params['consultation_order_id'] = self.consultation_order_id.to_alipay_dict()
@@ -284,6 +297,8 @@ class MsgData(object):
         if not d:
             return None
         o = MsgData()
+        if 'active_user_status' in d:
+            o.active_user_status = d['active_user_status']
         if 'consultation_order_id' in d:
             o.consultation_order_id = d['consultation_order_id']
         if 'consultation_time' in d:

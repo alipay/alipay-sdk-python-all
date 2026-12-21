@@ -14,6 +14,8 @@ class BankVerifyDetailInfo(object):
         self._branch_bank_code = None
         self._branch_bank_name = None
         self._certify_end_time = None
+        self._credit_code = None
+        self._enterprise_name = None
         self._out_request_no = None
         self._root_bank_name = None
         self._status = None
@@ -61,6 +63,20 @@ class BankVerifyDetailInfo(object):
     @certify_end_time.setter
     def certify_end_time(self, value):
         self._certify_end_time = value
+    @property
+    def credit_code(self):
+        return self._credit_code
+
+    @credit_code.setter
+    def credit_code(self, value):
+        self._credit_code = value
+    @property
+    def enterprise_name(self):
+        return self._enterprise_name
+
+    @enterprise_name.setter
+    def enterprise_name(self, value):
+        self._enterprise_name = value
     @property
     def out_request_no(self):
         return self._out_request_no
@@ -123,6 +139,16 @@ class BankVerifyDetailInfo(object):
                 params['certify_end_time'] = self.certify_end_time.to_alipay_dict()
             else:
                 params['certify_end_time'] = self.certify_end_time
+        if self.credit_code:
+            if hasattr(self.credit_code, 'to_alipay_dict'):
+                params['credit_code'] = self.credit_code.to_alipay_dict()
+            else:
+                params['credit_code'] = self.credit_code
+        if self.enterprise_name:
+            if hasattr(self.enterprise_name, 'to_alipay_dict'):
+                params['enterprise_name'] = self.enterprise_name.to_alipay_dict()
+            else:
+                params['enterprise_name'] = self.enterprise_name
         if self.out_request_no:
             if hasattr(self.out_request_no, 'to_alipay_dict'):
                 params['out_request_no'] = self.out_request_no.to_alipay_dict()
@@ -162,6 +188,10 @@ class BankVerifyDetailInfo(object):
             o.branch_bank_name = d['branch_bank_name']
         if 'certify_end_time' in d:
             o.certify_end_time = d['certify_end_time']
+        if 'credit_code' in d:
+            o.credit_code = d['credit_code']
+        if 'enterprise_name' in d:
+            o.enterprise_name = d['enterprise_name']
         if 'out_request_no' in d:
             o.out_request_no = d['out_request_no']
         if 'root_bank_name' in d:

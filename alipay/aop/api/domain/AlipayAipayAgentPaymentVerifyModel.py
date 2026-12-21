@@ -10,6 +10,7 @@ class AlipayAipayAgentPaymentVerifyModel(object):
     def __init__(self):
         self._client_session = None
         self._payment_proof = None
+        self._resource_url = None
         self._trade_no = None
 
     @property
@@ -26,6 +27,13 @@ class AlipayAipayAgentPaymentVerifyModel(object):
     @payment_proof.setter
     def payment_proof(self, value):
         self._payment_proof = value
+    @property
+    def resource_url(self):
+        return self._resource_url
+
+    @resource_url.setter
+    def resource_url(self, value):
+        self._resource_url = value
     @property
     def trade_no(self):
         return self._trade_no
@@ -47,6 +55,11 @@ class AlipayAipayAgentPaymentVerifyModel(object):
                 params['payment_proof'] = self.payment_proof.to_alipay_dict()
             else:
                 params['payment_proof'] = self.payment_proof
+        if self.resource_url:
+            if hasattr(self.resource_url, 'to_alipay_dict'):
+                params['resource_url'] = self.resource_url.to_alipay_dict()
+            else:
+                params['resource_url'] = self.resource_url
         if self.trade_no:
             if hasattr(self.trade_no, 'to_alipay_dict'):
                 params['trade_no'] = self.trade_no.to_alipay_dict()
@@ -63,6 +76,8 @@ class AlipayAipayAgentPaymentVerifyModel(object):
             o.client_session = d['client_session']
         if 'payment_proof' in d:
             o.payment_proof = d['payment_proof']
+        if 'resource_url' in d:
+            o.resource_url = d['resource_url']
         if 'trade_no' in d:
             o.trade_no = d['trade_no']
         return o

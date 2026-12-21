@@ -12,6 +12,7 @@ class IndustryInvoiceGasStationInfo(object):
         self._gas_gun_no = None
         self._gas_station_name = None
         self._gas_station_tax_no = None
+        self._invoice_amount = None
         self._invoice_trigger_type = None
         self._item_amount = None
         self._item_num = None
@@ -53,6 +54,13 @@ class IndustryInvoiceGasStationInfo(object):
     @gas_station_tax_no.setter
     def gas_station_tax_no(self, value):
         self._gas_station_tax_no = value
+    @property
+    def invoice_amount(self):
+        return self._invoice_amount
+
+    @invoice_amount.setter
+    def invoice_amount(self, value):
+        self._invoice_amount = value
     @property
     def invoice_trigger_type(self):
         return self._invoice_trigger_type
@@ -161,6 +169,11 @@ class IndustryInvoiceGasStationInfo(object):
                 params['gas_station_tax_no'] = self.gas_station_tax_no.to_alipay_dict()
             else:
                 params['gas_station_tax_no'] = self.gas_station_tax_no
+        if self.invoice_amount:
+            if hasattr(self.invoice_amount, 'to_alipay_dict'):
+                params['invoice_amount'] = self.invoice_amount.to_alipay_dict()
+            else:
+                params['invoice_amount'] = self.invoice_amount
         if self.invoice_trigger_type:
             if hasattr(self.invoice_trigger_type, 'to_alipay_dict'):
                 params['invoice_trigger_type'] = self.invoice_trigger_type.to_alipay_dict()
@@ -236,6 +249,8 @@ class IndustryInvoiceGasStationInfo(object):
             o.gas_station_name = d['gas_station_name']
         if 'gas_station_tax_no' in d:
             o.gas_station_tax_no = d['gas_station_tax_no']
+        if 'invoice_amount' in d:
+            o.invoice_amount = d['invoice_amount']
         if 'invoice_trigger_type' in d:
             o.invoice_trigger_type = d['invoice_trigger_type']
         if 'item_amount' in d:

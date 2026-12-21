@@ -11,6 +11,7 @@ class AlipayCommerceMerchantcardTemplateBatchqueryModel(object):
         self._card_template_appid = None
         self._card_template_name = None
         self._card_template_status = None
+        self._card_template_type = None
         self._card_type = None
         self._open_id = None
         self._page_num = None
@@ -39,6 +40,13 @@ class AlipayCommerceMerchantcardTemplateBatchqueryModel(object):
     @card_template_status.setter
     def card_template_status(self, value):
         self._card_template_status = value
+    @property
+    def card_template_type(self):
+        return self._card_template_type
+
+    @card_template_type.setter
+    def card_template_type(self, value):
+        self._card_template_type = value
     @property
     def card_type(self):
         return self._card_type
@@ -100,6 +108,11 @@ class AlipayCommerceMerchantcardTemplateBatchqueryModel(object):
                 params['card_template_status'] = self.card_template_status.to_alipay_dict()
             else:
                 params['card_template_status'] = self.card_template_status
+        if self.card_template_type:
+            if hasattr(self.card_template_type, 'to_alipay_dict'):
+                params['card_template_type'] = self.card_template_type.to_alipay_dict()
+            else:
+                params['card_template_type'] = self.card_template_type
         if self.card_type:
             if hasattr(self.card_type, 'to_alipay_dict'):
                 params['card_type'] = self.card_type.to_alipay_dict()
@@ -143,6 +156,8 @@ class AlipayCommerceMerchantcardTemplateBatchqueryModel(object):
             o.card_template_name = d['card_template_name']
         if 'card_template_status' in d:
             o.card_template_status = d['card_template_status']
+        if 'card_template_type' in d:
+            o.card_template_type = d['card_template_type']
         if 'card_type' in d:
             o.card_type = d['card_type']
         if 'open_id' in d:

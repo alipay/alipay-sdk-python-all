@@ -36,6 +36,7 @@ class CardOrderBatchQueryResponse(object):
         self._order_amount = None
         self._order_id = None
         self._order_scene = None
+        self._order_type = None
         self._origin_price_total = None
         self._out_order_no = None
         self._penalty_amount = None
@@ -245,6 +246,13 @@ class CardOrderBatchQueryResponse(object):
     @order_scene.setter
     def order_scene(self, value):
         self._order_scene = value
+    @property
+    def order_type(self):
+        return self._order_type
+
+    @order_type.setter
+    def order_type(self, value):
+        self._order_type = value
     @property
     def origin_price_total(self):
         return self._origin_price_total
@@ -519,6 +527,11 @@ class CardOrderBatchQueryResponse(object):
                 params['order_scene'] = self.order_scene.to_alipay_dict()
             else:
                 params['order_scene'] = self.order_scene
+        if self.order_type:
+            if hasattr(self.order_type, 'to_alipay_dict'):
+                params['order_type'] = self.order_type.to_alipay_dict()
+            else:
+                params['order_type'] = self.order_type
         if self.origin_price_total:
             if hasattr(self.origin_price_total, 'to_alipay_dict'):
                 params['origin_price_total'] = self.origin_price_total.to_alipay_dict()
@@ -678,6 +691,8 @@ class CardOrderBatchQueryResponse(object):
             o.order_id = d['order_id']
         if 'order_scene' in d:
             o.order_scene = d['order_scene']
+        if 'order_type' in d:
+            o.order_type = d['order_type']
         if 'origin_price_total' in d:
             o.origin_price_total = d['origin_price_total']
         if 'out_order_no' in d:

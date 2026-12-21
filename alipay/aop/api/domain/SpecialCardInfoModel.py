@@ -3,6 +3,7 @@
 import json
 
 from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.domain.UserBenefitModel import UserBenefitModel
 
 
 class SpecialCardInfoModel(object):
@@ -18,7 +19,10 @@ class SpecialCardInfoModel(object):
         self._card_type = None
         self._code_status = None
         self._effective_dentification_types = None
+        self._identification_link = None
+        self._identification_status = None
         self._image_url = None
+        self._user_benefit_list = None
 
     @property
     def action_link(self):
@@ -97,12 +101,39 @@ class SpecialCardInfoModel(object):
             for i in value:
                 self._effective_dentification_types.append(i)
     @property
+    def identification_link(self):
+        return self._identification_link
+
+    @identification_link.setter
+    def identification_link(self, value):
+        self._identification_link = value
+    @property
+    def identification_status(self):
+        return self._identification_status
+
+    @identification_status.setter
+    def identification_status(self, value):
+        self._identification_status = value
+    @property
     def image_url(self):
         return self._image_url
 
     @image_url.setter
     def image_url(self, value):
         self._image_url = value
+    @property
+    def user_benefit_list(self):
+        return self._user_benefit_list
+
+    @user_benefit_list.setter
+    def user_benefit_list(self, value):
+        if isinstance(value, list):
+            self._user_benefit_list = list()
+            for i in value:
+                if isinstance(i, UserBenefitModel):
+                    self._user_benefit_list.append(i)
+                else:
+                    self._user_benefit_list.append(UserBenefitModel.from_alipay_dict(i))
 
 
     def to_alipay_dict(self):
@@ -167,11 +198,31 @@ class SpecialCardInfoModel(object):
                 params['effective_dentification_types'] = self.effective_dentification_types.to_alipay_dict()
             else:
                 params['effective_dentification_types'] = self.effective_dentification_types
+        if self.identification_link:
+            if hasattr(self.identification_link, 'to_alipay_dict'):
+                params['identification_link'] = self.identification_link.to_alipay_dict()
+            else:
+                params['identification_link'] = self.identification_link
+        if self.identification_status:
+            if hasattr(self.identification_status, 'to_alipay_dict'):
+                params['identification_status'] = self.identification_status.to_alipay_dict()
+            else:
+                params['identification_status'] = self.identification_status
         if self.image_url:
             if hasattr(self.image_url, 'to_alipay_dict'):
                 params['image_url'] = self.image_url.to_alipay_dict()
             else:
                 params['image_url'] = self.image_url
+        if self.user_benefit_list:
+            if isinstance(self.user_benefit_list, list):
+                for i in range(0, len(self.user_benefit_list)):
+                    element = self.user_benefit_list[i]
+                    if hasattr(element, 'to_alipay_dict'):
+                        self.user_benefit_list[i] = element.to_alipay_dict()
+            if hasattr(self.user_benefit_list, 'to_alipay_dict'):
+                params['user_benefit_list'] = self.user_benefit_list.to_alipay_dict()
+            else:
+                params['user_benefit_list'] = self.user_benefit_list
         return params
 
     @staticmethod
@@ -199,8 +250,14 @@ class SpecialCardInfoModel(object):
             o.code_status = d['code_status']
         if 'effective_dentification_types' in d:
             o.effective_dentification_types = d['effective_dentification_types']
+        if 'identification_link' in d:
+            o.identification_link = d['identification_link']
+        if 'identification_status' in d:
+            o.identification_status = d['identification_status']
         if 'image_url' in d:
             o.image_url = d['image_url']
+        if 'user_benefit_list' in d:
+            o.user_benefit_list = d['user_benefit_list']
         return o
 
 

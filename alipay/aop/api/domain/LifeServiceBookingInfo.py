@@ -20,10 +20,12 @@ class LifeServiceBookingInfo(object):
         self._deduction_order_id = None
         self._end_time = None
         self._item_id = None
+        self._main_order_id = None
         self._nick = None
         self._open_id = None
         self._order_id = None
         self._out_item_id = None
+        self._out_main_order_id = None
         self._out_room_id = None
         self._out_service_id = None
         self._out_sku_id = None
@@ -122,6 +124,13 @@ class LifeServiceBookingInfo(object):
     def item_id(self, value):
         self._item_id = value
     @property
+    def main_order_id(self):
+        return self._main_order_id
+
+    @main_order_id.setter
+    def main_order_id(self, value):
+        self._main_order_id = value
+    @property
     def nick(self):
         return self._nick
 
@@ -149,6 +158,13 @@ class LifeServiceBookingInfo(object):
     @out_item_id.setter
     def out_item_id(self, value):
         self._out_item_id = value
+    @property
+    def out_main_order_id(self):
+        return self._out_main_order_id
+
+    @out_main_order_id.setter
+    def out_main_order_id(self, value):
+        self._out_main_order_id = value
     @property
     def out_room_id(self):
         return self._out_room_id
@@ -311,6 +327,11 @@ class LifeServiceBookingInfo(object):
                 params['item_id'] = self.item_id.to_alipay_dict()
             else:
                 params['item_id'] = self.item_id
+        if self.main_order_id:
+            if hasattr(self.main_order_id, 'to_alipay_dict'):
+                params['main_order_id'] = self.main_order_id.to_alipay_dict()
+            else:
+                params['main_order_id'] = self.main_order_id
         if self.nick:
             if hasattr(self.nick, 'to_alipay_dict'):
                 params['nick'] = self.nick.to_alipay_dict()
@@ -331,6 +352,11 @@ class LifeServiceBookingInfo(object):
                 params['out_item_id'] = self.out_item_id.to_alipay_dict()
             else:
                 params['out_item_id'] = self.out_item_id
+        if self.out_main_order_id:
+            if hasattr(self.out_main_order_id, 'to_alipay_dict'):
+                params['out_main_order_id'] = self.out_main_order_id.to_alipay_dict()
+            else:
+                params['out_main_order_id'] = self.out_main_order_id
         if self.out_room_id:
             if hasattr(self.out_room_id, 'to_alipay_dict'):
                 params['out_room_id'] = self.out_room_id.to_alipay_dict()
@@ -428,6 +454,8 @@ class LifeServiceBookingInfo(object):
             o.end_time = d['end_time']
         if 'item_id' in d:
             o.item_id = d['item_id']
+        if 'main_order_id' in d:
+            o.main_order_id = d['main_order_id']
         if 'nick' in d:
             o.nick = d['nick']
         if 'open_id' in d:
@@ -436,6 +464,8 @@ class LifeServiceBookingInfo(object):
             o.order_id = d['order_id']
         if 'out_item_id' in d:
             o.out_item_id = d['out_item_id']
+        if 'out_main_order_id' in d:
+            o.out_main_order_id = d['out_main_order_id']
         if 'out_room_id' in d:
             o.out_room_id = d['out_room_id']
         if 'out_service_id' in d:

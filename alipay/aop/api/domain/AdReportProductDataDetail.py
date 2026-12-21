@@ -17,6 +17,7 @@ class AdReportProductDataDetail(object):
         self._conversion_data_list = None
         self._cost = None
         self._cost_format = None
+        self._cost_high_precision = None
         self._cpc = None
         self._cpm = None
         self._creative_id = None
@@ -99,6 +100,13 @@ class AdReportProductDataDetail(object):
     @cost_format.setter
     def cost_format(self, value):
         self._cost_format = value
+    @property
+    def cost_high_precision(self):
+        return self._cost_high_precision
+
+    @cost_high_precision.setter
+    def cost_high_precision(self, value):
+        self._cost_high_precision = value
     @property
     def cpc(self):
         return self._cpc
@@ -281,6 +289,11 @@ class AdReportProductDataDetail(object):
                 params['cost_format'] = self.cost_format.to_alipay_dict()
             else:
                 params['cost_format'] = self.cost_format
+        if self.cost_high_precision:
+            if hasattr(self.cost_high_precision, 'to_alipay_dict'):
+                params['cost_high_precision'] = self.cost_high_precision.to_alipay_dict()
+            else:
+                params['cost_high_precision'] = self.cost_high_precision
         if self.cpc:
             if hasattr(self.cpc, 'to_alipay_dict'):
                 params['cpc'] = self.cpc.to_alipay_dict()
@@ -399,6 +412,8 @@ class AdReportProductDataDetail(object):
             o.cost = d['cost']
         if 'cost_format' in d:
             o.cost_format = d['cost_format']
+        if 'cost_high_precision' in d:
+            o.cost_high_precision = d['cost_high_precision']
         if 'cpc' in d:
             o.cpc = d['cpc']
         if 'cpm' in d:

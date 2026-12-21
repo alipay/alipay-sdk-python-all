@@ -4,6 +4,7 @@ import json
 
 from alipay.aop.api.constant.ParamConstants import *
 from alipay.aop.api.domain.SubscriptionQueryItem import SubscriptionQueryItem
+from alipay.aop.api.domain.SubscriptionQueryItem import SubscriptionQueryItem
 from alipay.aop.api.domain.SubscriptionQueryPendingItem import SubscriptionQueryPendingItem
 
 
@@ -20,9 +21,12 @@ class Subscription(object):
         self._effective_type = None
         self._grace_period_days = None
         self._grace_period_end = None
+        self._in_overlay = None
         self._items = None
         self._metadata = None
+        self._overlay_items = None
         self._pending_items = None
+        self._smid = None
         self._start_date = None
         self._subscribe_title = None
         self._subscription_id = None
@@ -101,6 +105,13 @@ class Subscription(object):
     def grace_period_end(self, value):
         self._grace_period_end = value
     @property
+    def in_overlay(self):
+        return self._in_overlay
+
+    @in_overlay.setter
+    def in_overlay(self, value):
+        self._in_overlay = value
+    @property
     def items(self):
         return self._items
 
@@ -121,6 +132,19 @@ class Subscription(object):
     def metadata(self, value):
         self._metadata = value
     @property
+    def overlay_items(self):
+        return self._overlay_items
+
+    @overlay_items.setter
+    def overlay_items(self, value):
+        if isinstance(value, list):
+            self._overlay_items = list()
+            for i in value:
+                if isinstance(i, SubscriptionQueryItem):
+                    self._overlay_items.append(i)
+                else:
+                    self._overlay_items.append(SubscriptionQueryItem.from_alipay_dict(i))
+    @property
     def pending_items(self):
         return self._pending_items
 
@@ -133,6 +157,13 @@ class Subscription(object):
                     self._pending_items.append(i)
                 else:
                     self._pending_items.append(SubscriptionQueryPendingItem.from_alipay_dict(i))
+    @property
+    def smid(self):
+        return self._smid
+
+    @smid.setter
+    def smid(self, value):
+        self._smid = value
     @property
     def start_date(self):
         return self._start_date
@@ -229,6 +260,11 @@ class Subscription(object):
                 params['grace_period_end'] = self.grace_period_end.to_alipay_dict()
             else:
                 params['grace_period_end'] = self.grace_period_end
+        if self.in_overlay:
+            if hasattr(self.in_overlay, 'to_alipay_dict'):
+                params['in_overlay'] = self.in_overlay.to_alipay_dict()
+            else:
+                params['in_overlay'] = self.in_overlay
         if self.items:
             if isinstance(self.items, list):
                 for i in range(0, len(self.items)):
@@ -244,6 +280,16 @@ class Subscription(object):
                 params['metadata'] = self.metadata.to_alipay_dict()
             else:
                 params['metadata'] = self.metadata
+        if self.overlay_items:
+            if isinstance(self.overlay_items, list):
+                for i in range(0, len(self.overlay_items)):
+                    element = self.overlay_items[i]
+                    if hasattr(element, 'to_alipay_dict'):
+                        self.overlay_items[i] = element.to_alipay_dict()
+            if hasattr(self.overlay_items, 'to_alipay_dict'):
+                params['overlay_items'] = self.overlay_items.to_alipay_dict()
+            else:
+                params['overlay_items'] = self.overlay_items
         if self.pending_items:
             if isinstance(self.pending_items, list):
                 for i in range(0, len(self.pending_items)):
@@ -254,6 +300,11 @@ class Subscription(object):
                 params['pending_items'] = self.pending_items.to_alipay_dict()
             else:
                 params['pending_items'] = self.pending_items
+        if self.smid:
+            if hasattr(self.smid, 'to_alipay_dict'):
+                params['smid'] = self.smid.to_alipay_dict()
+            else:
+                params['smid'] = self.smid
         if self.start_date:
             if hasattr(self.start_date, 'to_alipay_dict'):
                 params['start_date'] = self.start_date.to_alipay_dict()
@@ -311,12 +362,18 @@ class Subscription(object):
             o.grace_period_days = d['grace_period_days']
         if 'grace_period_end' in d:
             o.grace_period_end = d['grace_period_end']
+        if 'in_overlay' in d:
+            o.in_overlay = d['in_overlay']
         if 'items' in d:
             o.items = d['items']
         if 'metadata' in d:
             o.metadata = d['metadata']
+        if 'overlay_items' in d:
+            o.overlay_items = d['overlay_items']
         if 'pending_items' in d:
             o.pending_items = d['pending_items']
+        if 'smid' in d:
+            o.smid = d['smid']
         if 'start_date' in d:
             o.start_date = d['start_date']
         if 'subscribe_title' in d:

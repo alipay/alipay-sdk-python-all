@@ -11,8 +11,12 @@ class AlipaySecurityRiskComplaintInfoBatchqueryModel(object):
         self._current_page_num = None
         self._gmt_complaint_end = None
         self._gmt_complaint_start = None
+        self._gmt_create_end = None
+        self._gmt_create_start = None
         self._gmt_process_end = None
         self._gmt_process_start = None
+        self._gmt_upgrade_push_time_end = None
+        self._gmt_upgrade_push_time_start = None
         self._high_risk_tag = None
         self._page_size = None
         self._status_list = None
@@ -43,6 +47,20 @@ class AlipaySecurityRiskComplaintInfoBatchqueryModel(object):
     def gmt_complaint_start(self, value):
         self._gmt_complaint_start = value
     @property
+    def gmt_create_end(self):
+        return self._gmt_create_end
+
+    @gmt_create_end.setter
+    def gmt_create_end(self, value):
+        self._gmt_create_end = value
+    @property
+    def gmt_create_start(self):
+        return self._gmt_create_start
+
+    @gmt_create_start.setter
+    def gmt_create_start(self, value):
+        self._gmt_create_start = value
+    @property
     def gmt_process_end(self):
         return self._gmt_process_end
 
@@ -56,6 +74,20 @@ class AlipaySecurityRiskComplaintInfoBatchqueryModel(object):
     @gmt_process_start.setter
     def gmt_process_start(self, value):
         self._gmt_process_start = value
+    @property
+    def gmt_upgrade_push_time_end(self):
+        return self._gmt_upgrade_push_time_end
+
+    @gmt_upgrade_push_time_end.setter
+    def gmt_upgrade_push_time_end(self, value):
+        self._gmt_upgrade_push_time_end = value
+    @property
+    def gmt_upgrade_push_time_start(self):
+        return self._gmt_upgrade_push_time_start
+
+    @gmt_upgrade_push_time_start.setter
+    def gmt_upgrade_push_time_start(self, value):
+        self._gmt_upgrade_push_time_start = value
     @property
     def high_risk_tag(self):
         return self._high_risk_tag
@@ -130,6 +162,16 @@ class AlipaySecurityRiskComplaintInfoBatchqueryModel(object):
                 params['gmt_complaint_start'] = self.gmt_complaint_start.to_alipay_dict()
             else:
                 params['gmt_complaint_start'] = self.gmt_complaint_start
+        if self.gmt_create_end:
+            if hasattr(self.gmt_create_end, 'to_alipay_dict'):
+                params['gmt_create_end'] = self.gmt_create_end.to_alipay_dict()
+            else:
+                params['gmt_create_end'] = self.gmt_create_end
+        if self.gmt_create_start:
+            if hasattr(self.gmt_create_start, 'to_alipay_dict'):
+                params['gmt_create_start'] = self.gmt_create_start.to_alipay_dict()
+            else:
+                params['gmt_create_start'] = self.gmt_create_start
         if self.gmt_process_end:
             if hasattr(self.gmt_process_end, 'to_alipay_dict'):
                 params['gmt_process_end'] = self.gmt_process_end.to_alipay_dict()
@@ -140,6 +182,16 @@ class AlipaySecurityRiskComplaintInfoBatchqueryModel(object):
                 params['gmt_process_start'] = self.gmt_process_start.to_alipay_dict()
             else:
                 params['gmt_process_start'] = self.gmt_process_start
+        if self.gmt_upgrade_push_time_end:
+            if hasattr(self.gmt_upgrade_push_time_end, 'to_alipay_dict'):
+                params['gmt_upgrade_push_time_end'] = self.gmt_upgrade_push_time_end.to_alipay_dict()
+            else:
+                params['gmt_upgrade_push_time_end'] = self.gmt_upgrade_push_time_end
+        if self.gmt_upgrade_push_time_start:
+            if hasattr(self.gmt_upgrade_push_time_start, 'to_alipay_dict'):
+                params['gmt_upgrade_push_time_start'] = self.gmt_upgrade_push_time_start.to_alipay_dict()
+            else:
+                params['gmt_upgrade_push_time_start'] = self.gmt_upgrade_push_time_start
         if self.high_risk_tag:
             if hasattr(self.high_risk_tag, 'to_alipay_dict'):
                 params['high_risk_tag'] = self.high_risk_tag.to_alipay_dict()
@@ -198,10 +250,18 @@ class AlipaySecurityRiskComplaintInfoBatchqueryModel(object):
             o.gmt_complaint_end = d['gmt_complaint_end']
         if 'gmt_complaint_start' in d:
             o.gmt_complaint_start = d['gmt_complaint_start']
+        if 'gmt_create_end' in d:
+            o.gmt_create_end = d['gmt_create_end']
+        if 'gmt_create_start' in d:
+            o.gmt_create_start = d['gmt_create_start']
         if 'gmt_process_end' in d:
             o.gmt_process_end = d['gmt_process_end']
         if 'gmt_process_start' in d:
             o.gmt_process_start = d['gmt_process_start']
+        if 'gmt_upgrade_push_time_end' in d:
+            o.gmt_upgrade_push_time_end = d['gmt_upgrade_push_time_end']
+        if 'gmt_upgrade_push_time_start' in d:
+            o.gmt_upgrade_push_time_start = d['gmt_upgrade_push_time_start']
         if 'high_risk_tag' in d:
             o.high_risk_tag = d['high_risk_tag']
         if 'page_size' in d:

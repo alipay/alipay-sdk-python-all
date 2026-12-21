@@ -9,6 +9,7 @@ class AlipayCommerceAcommunicationDistributionBroadbandCreateModel(object):
 
     def __init__(self):
         self._active_id = None
+        self._active_name = None
         self._address_detail = None
         self._cert_name = None
         self._cert_no = None
@@ -30,6 +31,13 @@ class AlipayCommerceAcommunicationDistributionBroadbandCreateModel(object):
     @active_id.setter
     def active_id(self, value):
         self._active_id = value
+    @property
+    def active_name(self):
+        return self._active_name
+
+    @active_name.setter
+    def active_name(self, value):
+        self._active_name = value
     @property
     def address_detail(self):
         return self._address_detail
@@ -130,6 +138,11 @@ class AlipayCommerceAcommunicationDistributionBroadbandCreateModel(object):
                 params['active_id'] = self.active_id.to_alipay_dict()
             else:
                 params['active_id'] = self.active_id
+        if self.active_name:
+            if hasattr(self.active_name, 'to_alipay_dict'):
+                params['active_name'] = self.active_name.to_alipay_dict()
+            else:
+                params['active_name'] = self.active_name
         if self.address_detail:
             if hasattr(self.address_detail, 'to_alipay_dict'):
                 params['address_detail'] = self.address_detail.to_alipay_dict()
@@ -204,6 +217,8 @@ class AlipayCommerceAcommunicationDistributionBroadbandCreateModel(object):
         o = AlipayCommerceAcommunicationDistributionBroadbandCreateModel()
         if 'active_id' in d:
             o.active_id = d['active_id']
+        if 'active_name' in d:
+            o.active_name = d['active_name']
         if 'address_detail' in d:
             o.address_detail = d['address_detail']
         if 'cert_name' in d:

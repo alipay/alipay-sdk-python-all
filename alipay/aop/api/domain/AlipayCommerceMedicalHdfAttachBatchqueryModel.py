@@ -8,21 +8,39 @@ from alipay.aop.api.constant.ParamConstants import *
 class AlipayCommerceMedicalHdfAttachBatchqueryModel(object):
 
     def __init__(self):
+        self._attach_table = None
+        self._attach_type = None
         self._attachment_id_list = None
         self._auth_params = None
         self._auth_way = None
+        self._batch_attach_arg = None
         self._biz = None
         self._biz_type = None
         self._expire_time = None
         self._file_path = None
         self._height = None
         self._img_format = None
+        self._need_all_urls = None
         self._owner_id = None
         self._patient_attachment_id_list = None
         self._pic_params = None
         self._size_type = None
         self._width = None
 
+    @property
+    def attach_table(self):
+        return self._attach_table
+
+    @attach_table.setter
+    def attach_table(self, value):
+        self._attach_table = value
+    @property
+    def attach_type(self):
+        return self._attach_type
+
+    @attach_type.setter
+    def attach_type(self, value):
+        self._attach_type = value
     @property
     def attachment_id_list(self):
         return self._attachment_id_list
@@ -47,6 +65,13 @@ class AlipayCommerceMedicalHdfAttachBatchqueryModel(object):
     @auth_way.setter
     def auth_way(self, value):
         self._auth_way = value
+    @property
+    def batch_attach_arg(self):
+        return self._batch_attach_arg
+
+    @batch_attach_arg.setter
+    def batch_attach_arg(self, value):
+        self._batch_attach_arg = value
     @property
     def biz(self):
         return self._biz
@@ -90,6 +115,13 @@ class AlipayCommerceMedicalHdfAttachBatchqueryModel(object):
     def img_format(self, value):
         self._img_format = value
     @property
+    def need_all_urls(self):
+        return self._need_all_urls
+
+    @need_all_urls.setter
+    def need_all_urls(self, value):
+        self._need_all_urls = value
+    @property
     def owner_id(self):
         return self._owner_id
 
@@ -131,6 +163,16 @@ class AlipayCommerceMedicalHdfAttachBatchqueryModel(object):
 
     def to_alipay_dict(self):
         params = dict()
+        if self.attach_table:
+            if hasattr(self.attach_table, 'to_alipay_dict'):
+                params['attach_table'] = self.attach_table.to_alipay_dict()
+            else:
+                params['attach_table'] = self.attach_table
+        if self.attach_type:
+            if hasattr(self.attach_type, 'to_alipay_dict'):
+                params['attach_type'] = self.attach_type.to_alipay_dict()
+            else:
+                params['attach_type'] = self.attach_type
         if self.attachment_id_list:
             if isinstance(self.attachment_id_list, list):
                 for i in range(0, len(self.attachment_id_list)):
@@ -151,6 +193,11 @@ class AlipayCommerceMedicalHdfAttachBatchqueryModel(object):
                 params['auth_way'] = self.auth_way.to_alipay_dict()
             else:
                 params['auth_way'] = self.auth_way
+        if self.batch_attach_arg:
+            if hasattr(self.batch_attach_arg, 'to_alipay_dict'):
+                params['batch_attach_arg'] = self.batch_attach_arg.to_alipay_dict()
+            else:
+                params['batch_attach_arg'] = self.batch_attach_arg
         if self.biz:
             if hasattr(self.biz, 'to_alipay_dict'):
                 params['biz'] = self.biz.to_alipay_dict()
@@ -181,6 +228,11 @@ class AlipayCommerceMedicalHdfAttachBatchqueryModel(object):
                 params['img_format'] = self.img_format.to_alipay_dict()
             else:
                 params['img_format'] = self.img_format
+        if self.need_all_urls:
+            if hasattr(self.need_all_urls, 'to_alipay_dict'):
+                params['need_all_urls'] = self.need_all_urls.to_alipay_dict()
+            else:
+                params['need_all_urls'] = self.need_all_urls
         if self.owner_id:
             if hasattr(self.owner_id, 'to_alipay_dict'):
                 params['owner_id'] = self.owner_id.to_alipay_dict()
@@ -218,12 +270,18 @@ class AlipayCommerceMedicalHdfAttachBatchqueryModel(object):
         if not d:
             return None
         o = AlipayCommerceMedicalHdfAttachBatchqueryModel()
+        if 'attach_table' in d:
+            o.attach_table = d['attach_table']
+        if 'attach_type' in d:
+            o.attach_type = d['attach_type']
         if 'attachment_id_list' in d:
             o.attachment_id_list = d['attachment_id_list']
         if 'auth_params' in d:
             o.auth_params = d['auth_params']
         if 'auth_way' in d:
             o.auth_way = d['auth_way']
+        if 'batch_attach_arg' in d:
+            o.batch_attach_arg = d['batch_attach_arg']
         if 'biz' in d:
             o.biz = d['biz']
         if 'biz_type' in d:
@@ -236,6 +294,8 @@ class AlipayCommerceMedicalHdfAttachBatchqueryModel(object):
             o.height = d['height']
         if 'img_format' in d:
             o.img_format = d['img_format']
+        if 'need_all_urls' in d:
+            o.need_all_urls = d['need_all_urls']
         if 'owner_id' in d:
             o.owner_id = d['owner_id']
         if 'patient_attachment_id_list' in d:

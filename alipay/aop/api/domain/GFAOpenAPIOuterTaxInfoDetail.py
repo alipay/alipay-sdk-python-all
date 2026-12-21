@@ -9,11 +9,20 @@ from alipay.aop.api.domain.MultiCurrencyMoneyOpenApi import MultiCurrencyMoneyOp
 class GFAOpenAPIOuterTaxInfoDetail(object):
 
     def __init__(self):
+        self._category_type = None
         self._hd_tax_amount = None
         self._tax_amount = None
+        self._tax_code = None
         self._tax_rate = None
         self._tax_type = None
 
+    @property
+    def category_type(self):
+        return self._category_type
+
+    @category_type.setter
+    def category_type(self, value):
+        self._category_type = value
     @property
     def hd_tax_amount(self):
         return self._hd_tax_amount
@@ -32,6 +41,13 @@ class GFAOpenAPIOuterTaxInfoDetail(object):
         else:
             self._tax_amount = MultiCurrencyMoneyOpenApi.from_alipay_dict(value)
     @property
+    def tax_code(self):
+        return self._tax_code
+
+    @tax_code.setter
+    def tax_code(self, value):
+        self._tax_code = value
+    @property
     def tax_rate(self):
         return self._tax_rate
 
@@ -49,6 +65,11 @@ class GFAOpenAPIOuterTaxInfoDetail(object):
 
     def to_alipay_dict(self):
         params = dict()
+        if self.category_type:
+            if hasattr(self.category_type, 'to_alipay_dict'):
+                params['category_type'] = self.category_type.to_alipay_dict()
+            else:
+                params['category_type'] = self.category_type
         if self.hd_tax_amount:
             if hasattr(self.hd_tax_amount, 'to_alipay_dict'):
                 params['hd_tax_amount'] = self.hd_tax_amount.to_alipay_dict()
@@ -59,6 +80,11 @@ class GFAOpenAPIOuterTaxInfoDetail(object):
                 params['tax_amount'] = self.tax_amount.to_alipay_dict()
             else:
                 params['tax_amount'] = self.tax_amount
+        if self.tax_code:
+            if hasattr(self.tax_code, 'to_alipay_dict'):
+                params['tax_code'] = self.tax_code.to_alipay_dict()
+            else:
+                params['tax_code'] = self.tax_code
         if self.tax_rate:
             if hasattr(self.tax_rate, 'to_alipay_dict'):
                 params['tax_rate'] = self.tax_rate.to_alipay_dict()
@@ -76,10 +102,14 @@ class GFAOpenAPIOuterTaxInfoDetail(object):
         if not d:
             return None
         o = GFAOpenAPIOuterTaxInfoDetail()
+        if 'category_type' in d:
+            o.category_type = d['category_type']
         if 'hd_tax_amount' in d:
             o.hd_tax_amount = d['hd_tax_amount']
         if 'tax_amount' in d:
             o.tax_amount = d['tax_amount']
+        if 'tax_code' in d:
+            o.tax_code = d['tax_code']
         if 'tax_rate' in d:
             o.tax_rate = d['tax_rate']
         if 'tax_type' in d:

@@ -13,6 +13,7 @@ class AlipayAipayNowpayChargeQueryResponse(AlipayResponse):
         self._billing_mode = None
         self._capability_status = None
         self._charging_options = None
+        self._commission_enabled = None
         self._management_url = None
         self._product_icon_url = None
         self._product_name = None
@@ -47,6 +48,13 @@ class AlipayAipayNowpayChargeQueryResponse(AlipayResponse):
                     self._charging_options.append(i)
                 else:
                     self._charging_options.append(ChargingOption.from_alipay_dict(i))
+    @property
+    def commission_enabled(self):
+        return self._commission_enabled
+
+    @commission_enabled.setter
+    def commission_enabled(self, value):
+        self._commission_enabled = value
     @property
     def management_url(self):
         return self._management_url
@@ -98,6 +106,8 @@ class AlipayAipayNowpayChargeQueryResponse(AlipayResponse):
             self.capability_status = response['capability_status']
         if 'charging_options' in response:
             self.charging_options = response['charging_options']
+        if 'commission_enabled' in response:
+            self.commission_enabled = response['commission_enabled']
         if 'management_url' in response:
             self.management_url = response['management_url']
         if 'product_icon_url' in response:

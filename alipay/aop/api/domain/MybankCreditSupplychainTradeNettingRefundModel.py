@@ -4,6 +4,8 @@ import json
 
 from alipay.aop.api.constant.ParamConstants import *
 from alipay.aop.api.domain.Member import Member
+from alipay.aop.api.domain.Account import Account
+from alipay.aop.api.domain.Account import Account
 from alipay.aop.api.domain.Member import Member
 
 
@@ -14,7 +16,10 @@ class MybankCreditSupplychainTradeNettingRefundModel(object):
         self._channel = None
         self._out_order_no = None
         self._out_refund_no = None
+        self._pay_account = None
+        self._rcv_account = None
         self._refund_amount = None
+        self._refund_type = None
         self._request_id = None
         self._sale_pd_code = None
         self._seller = None
@@ -52,12 +57,39 @@ class MybankCreditSupplychainTradeNettingRefundModel(object):
     def out_refund_no(self, value):
         self._out_refund_no = value
     @property
+    def pay_account(self):
+        return self._pay_account
+
+    @pay_account.setter
+    def pay_account(self, value):
+        if isinstance(value, Account):
+            self._pay_account = value
+        else:
+            self._pay_account = Account.from_alipay_dict(value)
+    @property
+    def rcv_account(self):
+        return self._rcv_account
+
+    @rcv_account.setter
+    def rcv_account(self, value):
+        if isinstance(value, Account):
+            self._rcv_account = value
+        else:
+            self._rcv_account = Account.from_alipay_dict(value)
+    @property
     def refund_amount(self):
         return self._refund_amount
 
     @refund_amount.setter
     def refund_amount(self, value):
         self._refund_amount = value
+    @property
+    def refund_type(self):
+        return self._refund_type
+
+    @refund_type.setter
+    def refund_type(self, value):
+        self._refund_type = value
     @property
     def request_id(self):
         return self._request_id
@@ -113,11 +145,26 @@ class MybankCreditSupplychainTradeNettingRefundModel(object):
                 params['out_refund_no'] = self.out_refund_no.to_alipay_dict()
             else:
                 params['out_refund_no'] = self.out_refund_no
+        if self.pay_account:
+            if hasattr(self.pay_account, 'to_alipay_dict'):
+                params['pay_account'] = self.pay_account.to_alipay_dict()
+            else:
+                params['pay_account'] = self.pay_account
+        if self.rcv_account:
+            if hasattr(self.rcv_account, 'to_alipay_dict'):
+                params['rcv_account'] = self.rcv_account.to_alipay_dict()
+            else:
+                params['rcv_account'] = self.rcv_account
         if self.refund_amount:
             if hasattr(self.refund_amount, 'to_alipay_dict'):
                 params['refund_amount'] = self.refund_amount.to_alipay_dict()
             else:
                 params['refund_amount'] = self.refund_amount
+        if self.refund_type:
+            if hasattr(self.refund_type, 'to_alipay_dict'):
+                params['refund_type'] = self.refund_type.to_alipay_dict()
+            else:
+                params['refund_type'] = self.refund_type
         if self.request_id:
             if hasattr(self.request_id, 'to_alipay_dict'):
                 params['request_id'] = self.request_id.to_alipay_dict()
@@ -153,8 +200,14 @@ class MybankCreditSupplychainTradeNettingRefundModel(object):
             o.out_order_no = d['out_order_no']
         if 'out_refund_no' in d:
             o.out_refund_no = d['out_refund_no']
+        if 'pay_account' in d:
+            o.pay_account = d['pay_account']
+        if 'rcv_account' in d:
+            o.rcv_account = d['rcv_account']
         if 'refund_amount' in d:
             o.refund_amount = d['refund_amount']
+        if 'refund_type' in d:
+            o.refund_type = d['refund_type']
         if 'request_id' in d:
             o.request_id = d['request_id']
         if 'sale_pd_code' in d:

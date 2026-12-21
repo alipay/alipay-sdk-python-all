@@ -19,6 +19,7 @@ class AlipayCommerceMedicalInquiryDoctorUploadModel(object):
         self._doctor_desc = None
         self._doctor_id = None
         self._doctor_name = None
+        self._doctor_phone_number = None
         self._doctor_proficiency = None
         self._doctor_status = None
         self._doctor_title = None
@@ -110,6 +111,13 @@ class AlipayCommerceMedicalInquiryDoctorUploadModel(object):
     @doctor_name.setter
     def doctor_name(self, value):
         self._doctor_name = value
+    @property
+    def doctor_phone_number(self):
+        return self._doctor_phone_number
+
+    @doctor_phone_number.setter
+    def doctor_phone_number(self, value):
+        self._doctor_phone_number = value
     @property
     def doctor_proficiency(self):
         return self._doctor_proficiency
@@ -260,6 +268,11 @@ class AlipayCommerceMedicalInquiryDoctorUploadModel(object):
                 params['doctor_name'] = self.doctor_name.to_alipay_dict()
             else:
                 params['doctor_name'] = self.doctor_name
+        if self.doctor_phone_number:
+            if hasattr(self.doctor_phone_number, 'to_alipay_dict'):
+                params['doctor_phone_number'] = self.doctor_phone_number.to_alipay_dict()
+            else:
+                params['doctor_phone_number'] = self.doctor_phone_number
         if self.doctor_proficiency:
             if hasattr(self.doctor_proficiency, 'to_alipay_dict'):
                 params['doctor_proficiency'] = self.doctor_proficiency.to_alipay_dict()
@@ -354,6 +367,8 @@ class AlipayCommerceMedicalInquiryDoctorUploadModel(object):
             o.doctor_id = d['doctor_id']
         if 'doctor_name' in d:
             o.doctor_name = d['doctor_name']
+        if 'doctor_phone_number' in d:
+            o.doctor_phone_number = d['doctor_phone_number']
         if 'doctor_proficiency' in d:
             o.doctor_proficiency = d['doctor_proficiency']
         if 'doctor_status' in d:

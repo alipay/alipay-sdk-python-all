@@ -12,6 +12,7 @@ class AlipayEbppIndustryOfflinelaborProjectQueryModel(object):
         self._job_name = None
         self._page_num = None
         self._page_size = None
+        self._product_scene = None
         self._project_id = None
         self._project_name = None
 
@@ -43,6 +44,13 @@ class AlipayEbppIndustryOfflinelaborProjectQueryModel(object):
     @page_size.setter
     def page_size(self, value):
         self._page_size = value
+    @property
+    def product_scene(self):
+        return self._product_scene
+
+    @product_scene.setter
+    def product_scene(self, value):
+        self._product_scene = value
     @property
     def project_id(self):
         return self._project_id
@@ -81,6 +89,11 @@ class AlipayEbppIndustryOfflinelaborProjectQueryModel(object):
                 params['page_size'] = self.page_size.to_alipay_dict()
             else:
                 params['page_size'] = self.page_size
+        if self.product_scene:
+            if hasattr(self.product_scene, 'to_alipay_dict'):
+                params['product_scene'] = self.product_scene.to_alipay_dict()
+            else:
+                params['product_scene'] = self.product_scene
         if self.project_id:
             if hasattr(self.project_id, 'to_alipay_dict'):
                 params['project_id'] = self.project_id.to_alipay_dict()
@@ -106,6 +119,8 @@ class AlipayEbppIndustryOfflinelaborProjectQueryModel(object):
             o.page_num = d['page_num']
         if 'page_size' in d:
             o.page_size = d['page_size']
+        if 'product_scene' in d:
+            o.product_scene = d['product_scene']
         if 'project_id' in d:
             o.project_id = d['project_id']
         if 'project_name' in d:

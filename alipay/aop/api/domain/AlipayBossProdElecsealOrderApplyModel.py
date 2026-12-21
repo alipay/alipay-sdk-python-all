@@ -18,9 +18,11 @@ class AlipayBossProdElecsealOrderApplyModel(object):
         self._file_oss_key = None
         self._first_party = None
         self._hash_value = None
+        self._independent = None
         self._seal_page_info_list = None
         self._seal_request_mode = None
         self._second_parties = None
+        self._tenant = None
         self._unified_page_index_list = None
         self._unified_seal_request_info = None
 
@@ -70,6 +72,13 @@ class AlipayBossProdElecsealOrderApplyModel(object):
     def hash_value(self, value):
         self._hash_value = value
     @property
+    def independent(self):
+        return self._independent
+
+    @independent.setter
+    def independent(self, value):
+        self._independent = value
+    @property
     def seal_page_info_list(self):
         return self._seal_page_info_list
 
@@ -102,6 +111,13 @@ class AlipayBossProdElecsealOrderApplyModel(object):
                     self._second_parties.append(i)
                 else:
                     self._second_parties.append(AntlawSignOperator.from_alipay_dict(i))
+    @property
+    def tenant(self):
+        return self._tenant
+
+    @tenant.setter
+    def tenant(self, value):
+        self._tenant = value
     @property
     def unified_page_index_list(self):
         return self._unified_page_index_list
@@ -156,6 +172,11 @@ class AlipayBossProdElecsealOrderApplyModel(object):
                 params['hash_value'] = self.hash_value.to_alipay_dict()
             else:
                 params['hash_value'] = self.hash_value
+        if self.independent:
+            if hasattr(self.independent, 'to_alipay_dict'):
+                params['independent'] = self.independent.to_alipay_dict()
+            else:
+                params['independent'] = self.independent
         if self.seal_page_info_list:
             if isinstance(self.seal_page_info_list, list):
                 for i in range(0, len(self.seal_page_info_list)):
@@ -181,6 +202,11 @@ class AlipayBossProdElecsealOrderApplyModel(object):
                 params['second_parties'] = self.second_parties.to_alipay_dict()
             else:
                 params['second_parties'] = self.second_parties
+        if self.tenant:
+            if hasattr(self.tenant, 'to_alipay_dict'):
+                params['tenant'] = self.tenant.to_alipay_dict()
+            else:
+                params['tenant'] = self.tenant
         if self.unified_page_index_list:
             if isinstance(self.unified_page_index_list, list):
                 for i in range(0, len(self.unified_page_index_list)):
@@ -215,12 +241,16 @@ class AlipayBossProdElecsealOrderApplyModel(object):
             o.first_party = d['first_party']
         if 'hash_value' in d:
             o.hash_value = d['hash_value']
+        if 'independent' in d:
+            o.independent = d['independent']
         if 'seal_page_info_list' in d:
             o.seal_page_info_list = d['seal_page_info_list']
         if 'seal_request_mode' in d:
             o.seal_request_mode = d['seal_request_mode']
         if 'second_parties' in d:
             o.second_parties = d['second_parties']
+        if 'tenant' in d:
+            o.tenant = d['tenant']
         if 'unified_page_index_list' in d:
             o.unified_page_index_list = d['unified_page_index_list']
         if 'unified_seal_request_info' in d:

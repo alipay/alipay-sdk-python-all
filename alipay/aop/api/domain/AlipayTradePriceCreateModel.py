@@ -18,6 +18,7 @@ class AlipayTradePriceCreateModel(object):
         self._product_data = None
         self._product_id = None
         self._recurring = None
+        self._smid = None
         self._unit_amount = None
 
     @property
@@ -79,6 +80,13 @@ class AlipayTradePriceCreateModel(object):
         else:
             self._recurring = RecurringConfig.from_alipay_dict(value)
     @property
+    def smid(self):
+        return self._smid
+
+    @smid.setter
+    def smid(self, value):
+        self._smid = value
+    @property
     def unit_amount(self):
         return self._unit_amount
 
@@ -124,6 +132,11 @@ class AlipayTradePriceCreateModel(object):
                 params['recurring'] = self.recurring.to_alipay_dict()
             else:
                 params['recurring'] = self.recurring
+        if self.smid:
+            if hasattr(self.smid, 'to_alipay_dict'):
+                params['smid'] = self.smid.to_alipay_dict()
+            else:
+                params['smid'] = self.smid
         if self.unit_amount:
             if hasattr(self.unit_amount, 'to_alipay_dict'):
                 params['unit_amount'] = self.unit_amount.to_alipay_dict()
@@ -150,6 +163,8 @@ class AlipayTradePriceCreateModel(object):
             o.product_id = d['product_id']
         if 'recurring' in d:
             o.recurring = d['recurring']
+        if 'smid' in d:
+            o.smid = d['smid']
         if 'unit_amount' in d:
             o.unit_amount = d['unit_amount']
         return o

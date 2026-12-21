@@ -14,8 +14,11 @@ class SubscriptionQueryItem(object):
         self._created = None
         self._discount_amount = None
         self._item_id = None
+        self._period_end = None
+        self._period_start = None
         self._price = None
         self._quantity = None
+        self._status = None
 
     @property
     def charge_mode(self):
@@ -53,6 +56,20 @@ class SubscriptionQueryItem(object):
     def item_id(self, value):
         self._item_id = value
     @property
+    def period_end(self):
+        return self._period_end
+
+    @period_end.setter
+    def period_end(self, value):
+        self._period_end = value
+    @property
+    def period_start(self):
+        return self._period_start
+
+    @period_start.setter
+    def period_start(self, value):
+        self._period_start = value
+    @property
     def price(self):
         return self._price
 
@@ -69,6 +86,13 @@ class SubscriptionQueryItem(object):
     @quantity.setter
     def quantity(self, value):
         self._quantity = value
+    @property
+    def status(self):
+        return self._status
+
+    @status.setter
+    def status(self, value):
+        self._status = value
 
 
     def to_alipay_dict(self):
@@ -98,6 +122,16 @@ class SubscriptionQueryItem(object):
                 params['item_id'] = self.item_id.to_alipay_dict()
             else:
                 params['item_id'] = self.item_id
+        if self.period_end:
+            if hasattr(self.period_end, 'to_alipay_dict'):
+                params['period_end'] = self.period_end.to_alipay_dict()
+            else:
+                params['period_end'] = self.period_end
+        if self.period_start:
+            if hasattr(self.period_start, 'to_alipay_dict'):
+                params['period_start'] = self.period_start.to_alipay_dict()
+            else:
+                params['period_start'] = self.period_start
         if self.price:
             if hasattr(self.price, 'to_alipay_dict'):
                 params['price'] = self.price.to_alipay_dict()
@@ -108,6 +142,11 @@ class SubscriptionQueryItem(object):
                 params['quantity'] = self.quantity.to_alipay_dict()
             else:
                 params['quantity'] = self.quantity
+        if self.status:
+            if hasattr(self.status, 'to_alipay_dict'):
+                params['status'] = self.status.to_alipay_dict()
+            else:
+                params['status'] = self.status
         return params
 
     @staticmethod
@@ -125,10 +164,16 @@ class SubscriptionQueryItem(object):
             o.discount_amount = d['discount_amount']
         if 'item_id' in d:
             o.item_id = d['item_id']
+        if 'period_end' in d:
+            o.period_end = d['period_end']
+        if 'period_start' in d:
+            o.period_start = d['period_start']
         if 'price' in d:
             o.price = d['price']
         if 'quantity' in d:
             o.quantity = d['quantity']
+        if 'status' in d:
+            o.status = d['status']
         return o
 
 

@@ -9,12 +9,20 @@ from alipay.aop.api.domain.XhExpressPostInfo import XhExpressPostInfo
 class CarfinExpressInfo(object):
 
     def __init__(self):
+        self._appointment_time = None
         self._courier_name = None
         self._courier_phone = None
         self._express_org_name = None
         self._sender_info = None
         self._tracking_no = None
 
+    @property
+    def appointment_time(self):
+        return self._appointment_time
+
+    @appointment_time.setter
+    def appointment_time(self, value):
+        self._appointment_time = value
     @property
     def courier_name(self):
         return self._courier_name
@@ -57,6 +65,11 @@ class CarfinExpressInfo(object):
 
     def to_alipay_dict(self):
         params = dict()
+        if self.appointment_time:
+            if hasattr(self.appointment_time, 'to_alipay_dict'):
+                params['appointment_time'] = self.appointment_time.to_alipay_dict()
+            else:
+                params['appointment_time'] = self.appointment_time
         if self.courier_name:
             if hasattr(self.courier_name, 'to_alipay_dict'):
                 params['courier_name'] = self.courier_name.to_alipay_dict()
@@ -89,6 +102,8 @@ class CarfinExpressInfo(object):
         if not d:
             return None
         o = CarfinExpressInfo()
+        if 'appointment_time' in d:
+            o.appointment_time = d['appointment_time']
         if 'courier_name' in d:
             o.courier_name = d['courier_name']
         if 'courier_phone' in d:

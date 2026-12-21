@@ -9,11 +9,19 @@ from alipay.aop.api.domain.TaxUserNameDto import TaxUserNameDto
 class TaxUserDto(object):
 
     def __init__(self):
+        self._gp_one_id = None
         self._payee_user_open_id = None
         self._user_id = None
         self._user_login_id = None
         self._user_name = None
 
+    @property
+    def gp_one_id(self):
+        return self._gp_one_id
+
+    @gp_one_id.setter
+    def gp_one_id(self, value):
+        self._gp_one_id = value
     @property
     def payee_user_open_id(self):
         return self._payee_user_open_id
@@ -49,6 +57,11 @@ class TaxUserDto(object):
 
     def to_alipay_dict(self):
         params = dict()
+        if self.gp_one_id:
+            if hasattr(self.gp_one_id, 'to_alipay_dict'):
+                params['gp_one_id'] = self.gp_one_id.to_alipay_dict()
+            else:
+                params['gp_one_id'] = self.gp_one_id
         if self.payee_user_open_id:
             if hasattr(self.payee_user_open_id, 'to_alipay_dict'):
                 params['payee_user_open_id'] = self.payee_user_open_id.to_alipay_dict()
@@ -76,6 +89,8 @@ class TaxUserDto(object):
         if not d:
             return None
         o = TaxUserDto()
+        if 'gp_one_id' in d:
+            o.gp_one_id = d['gp_one_id']
         if 'payee_user_open_id' in d:
             o.payee_user_open_id = d['payee_user_open_id']
         if 'user_id' in d:

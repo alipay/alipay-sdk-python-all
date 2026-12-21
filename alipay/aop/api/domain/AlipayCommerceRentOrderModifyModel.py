@@ -7,6 +7,7 @@ from alipay.aop.api.domain.RentOrderReceiverAddressInfoDTO import RentOrderRecei
 from alipay.aop.api.domain.RentOrderReceiverAddressInfoDTO import RentOrderReceiverAddressInfoDTO
 from alipay.aop.api.domain.RentOrderDeliveryInfoDTO import RentOrderDeliveryInfoDTO
 from alipay.aop.api.domain.OrderModifyEnterpriseInfoOpenApiVO import OrderModifyEnterpriseInfoOpenApiVO
+from alipay.aop.api.domain.OrderLogisticsInfoOpenApiVO import OrderLogisticsInfoOpenApiVO
 from alipay.aop.api.domain.OrderNegotiatedPaymentTime import OrderNegotiatedPaymentTime
 from alipay.aop.api.domain.RentOrderShipperAddressInfoDTO import RentOrderShipperAddressInfoDTO
 from alipay.aop.api.domain.OrderModifyRentPlanInfo import OrderModifyRentPlanInfo
@@ -19,6 +20,7 @@ class AlipayCommerceRentOrderModifyModel(object):
         self._default_receiving_address = None
         self._delivery_info = None
         self._enterprise_info = None
+        self._logistics_info = None
         self._open_id = None
         self._order_id = None
         self._order_negotiated_payment_time = None
@@ -68,6 +70,16 @@ class AlipayCommerceRentOrderModifyModel(object):
             self._enterprise_info = value
         else:
             self._enterprise_info = OrderModifyEnterpriseInfoOpenApiVO.from_alipay_dict(value)
+    @property
+    def logistics_info(self):
+        return self._logistics_info
+
+    @logistics_info.setter
+    def logistics_info(self, value):
+        if isinstance(value, OrderLogisticsInfoOpenApiVO):
+            self._logistics_info = value
+        else:
+            self._logistics_info = OrderLogisticsInfoOpenApiVO.from_alipay_dict(value)
     @property
     def open_id(self):
         return self._open_id
@@ -160,6 +172,11 @@ class AlipayCommerceRentOrderModifyModel(object):
                 params['enterprise_info'] = self.enterprise_info.to_alipay_dict()
             else:
                 params['enterprise_info'] = self.enterprise_info
+        if self.logistics_info:
+            if hasattr(self.logistics_info, 'to_alipay_dict'):
+                params['logistics_info'] = self.logistics_info.to_alipay_dict()
+            else:
+                params['logistics_info'] = self.logistics_info
         if self.open_id:
             if hasattr(self.open_id, 'to_alipay_dict'):
                 params['open_id'] = self.open_id.to_alipay_dict()
@@ -220,6 +237,8 @@ class AlipayCommerceRentOrderModifyModel(object):
             o.delivery_info = d['delivery_info']
         if 'enterprise_info' in d:
             o.enterprise_info = d['enterprise_info']
+        if 'logistics_info' in d:
+            o.logistics_info = d['logistics_info']
         if 'open_id' in d:
             o.open_id = d['open_id']
         if 'order_id' in d:

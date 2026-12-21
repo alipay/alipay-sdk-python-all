@@ -13,6 +13,7 @@ class AlipayTradeProductModifyModel(object):
         self._metadata = None
         self._name = None
         self._product_id = None
+        self._smid = None
 
     @property
     def default_price_id(self):
@@ -49,6 +50,13 @@ class AlipayTradeProductModifyModel(object):
     @product_id.setter
     def product_id(self, value):
         self._product_id = value
+    @property
+    def smid(self):
+        return self._smid
+
+    @smid.setter
+    def smid(self, value):
+        self._smid = value
 
 
     def to_alipay_dict(self):
@@ -78,6 +86,11 @@ class AlipayTradeProductModifyModel(object):
                 params['product_id'] = self.product_id.to_alipay_dict()
             else:
                 params['product_id'] = self.product_id
+        if self.smid:
+            if hasattr(self.smid, 'to_alipay_dict'):
+                params['smid'] = self.smid.to_alipay_dict()
+            else:
+                params['smid'] = self.smid
         return params
 
     @staticmethod
@@ -95,6 +108,8 @@ class AlipayTradeProductModifyModel(object):
             o.name = d['name']
         if 'product_id' in d:
             o.product_id = d['product_id']
+        if 'smid' in d:
+            o.smid = d['smid']
         return o
 
 

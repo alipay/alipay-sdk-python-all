@@ -30,8 +30,10 @@ class MerchantCardTemplate(object):
         self._card_template_id = None
         self._card_template_name = None
         self._card_template_status = None
+        self._card_template_type = None
         self._card_type = None
         self._category_id = None
+        self._fulfillment_restrictions = None
         self._fulfillment_type = None
         self._funding_model = None
         self._hotline = None
@@ -147,6 +149,13 @@ class MerchantCardTemplate(object):
     def card_template_status(self, value):
         self._card_template_status = value
     @property
+    def card_template_type(self):
+        return self._card_template_type
+
+    @card_template_type.setter
+    def card_template_type(self, value):
+        self._card_template_type = value
+    @property
     def card_type(self):
         return self._card_type
 
@@ -160,6 +169,16 @@ class MerchantCardTemplate(object):
     @category_id.setter
     def category_id(self, value):
         self._category_id = value
+    @property
+    def fulfillment_restrictions(self):
+        return self._fulfillment_restrictions
+
+    @fulfillment_restrictions.setter
+    def fulfillment_restrictions(self, value):
+        if isinstance(value, list):
+            self._fulfillment_restrictions = list()
+            for i in value:
+                self._fulfillment_restrictions.append(i)
     @property
     def fulfillment_type(self):
         return self._fulfillment_type
@@ -470,6 +489,11 @@ class MerchantCardTemplate(object):
                 params['card_template_status'] = self.card_template_status.to_alipay_dict()
             else:
                 params['card_template_status'] = self.card_template_status
+        if self.card_template_type:
+            if hasattr(self.card_template_type, 'to_alipay_dict'):
+                params['card_template_type'] = self.card_template_type.to_alipay_dict()
+            else:
+                params['card_template_type'] = self.card_template_type
         if self.card_type:
             if hasattr(self.card_type, 'to_alipay_dict'):
                 params['card_type'] = self.card_type.to_alipay_dict()
@@ -480,6 +504,16 @@ class MerchantCardTemplate(object):
                 params['category_id'] = self.category_id.to_alipay_dict()
             else:
                 params['category_id'] = self.category_id
+        if self.fulfillment_restrictions:
+            if isinstance(self.fulfillment_restrictions, list):
+                for i in range(0, len(self.fulfillment_restrictions)):
+                    element = self.fulfillment_restrictions[i]
+                    if hasattr(element, 'to_alipay_dict'):
+                        self.fulfillment_restrictions[i] = element.to_alipay_dict()
+            if hasattr(self.fulfillment_restrictions, 'to_alipay_dict'):
+                params['fulfillment_restrictions'] = self.fulfillment_restrictions.to_alipay_dict()
+            else:
+                params['fulfillment_restrictions'] = self.fulfillment_restrictions
         if self.fulfillment_type:
             if hasattr(self.fulfillment_type, 'to_alipay_dict'):
                 params['fulfillment_type'] = self.fulfillment_type.to_alipay_dict()
@@ -694,10 +728,14 @@ class MerchantCardTemplate(object):
             o.card_template_name = d['card_template_name']
         if 'card_template_status' in d:
             o.card_template_status = d['card_template_status']
+        if 'card_template_type' in d:
+            o.card_template_type = d['card_template_type']
         if 'card_type' in d:
             o.card_type = d['card_type']
         if 'category_id' in d:
             o.category_id = d['category_id']
+        if 'fulfillment_restrictions' in d:
+            o.fulfillment_restrictions = d['fulfillment_restrictions']
         if 'fulfillment_type' in d:
             o.fulfillment_type = d['fulfillment_type']
         if 'funding_model' in d:

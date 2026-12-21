@@ -10,8 +10,10 @@ class FollowupExecution(object):
 
     def __init__(self):
         self._billable_minutes = None
+        self._call_duration = None
         self._call_status = None
         self._execution_no = None
+        self._fail_reason = None
         self._occurred_at = None
         self._record_text = None
         self._record_url = None
@@ -24,6 +26,13 @@ class FollowupExecution(object):
     @billable_minutes.setter
     def billable_minutes(self, value):
         self._billable_minutes = value
+    @property
+    def call_duration(self):
+        return self._call_duration
+
+    @call_duration.setter
+    def call_duration(self, value):
+        self._call_duration = value
     @property
     def call_status(self):
         return self._call_status
@@ -38,6 +47,13 @@ class FollowupExecution(object):
     @execution_no.setter
     def execution_no(self, value):
         self._execution_no = value
+    @property
+    def fail_reason(self):
+        return self._fail_reason
+
+    @fail_reason.setter
+    def fail_reason(self, value):
+        self._fail_reason = value
     @property
     def occurred_at(self):
         return self._occurred_at
@@ -78,6 +94,11 @@ class FollowupExecution(object):
                 params['billable_minutes'] = self.billable_minutes.to_alipay_dict()
             else:
                 params['billable_minutes'] = self.billable_minutes
+        if self.call_duration:
+            if hasattr(self.call_duration, 'to_alipay_dict'):
+                params['call_duration'] = self.call_duration.to_alipay_dict()
+            else:
+                params['call_duration'] = self.call_duration
         if self.call_status:
             if hasattr(self.call_status, 'to_alipay_dict'):
                 params['call_status'] = self.call_status.to_alipay_dict()
@@ -88,6 +109,11 @@ class FollowupExecution(object):
                 params['execution_no'] = self.execution_no.to_alipay_dict()
             else:
                 params['execution_no'] = self.execution_no
+        if self.fail_reason:
+            if hasattr(self.fail_reason, 'to_alipay_dict'):
+                params['fail_reason'] = self.fail_reason.to_alipay_dict()
+            else:
+                params['fail_reason'] = self.fail_reason
         if self.occurred_at:
             if hasattr(self.occurred_at, 'to_alipay_dict'):
                 params['occurred_at'] = self.occurred_at.to_alipay_dict()
@@ -117,10 +143,14 @@ class FollowupExecution(object):
         o = FollowupExecution()
         if 'billable_minutes' in d:
             o.billable_minutes = d['billable_minutes']
+        if 'call_duration' in d:
+            o.call_duration = d['call_duration']
         if 'call_status' in d:
             o.call_status = d['call_status']
         if 'execution_no' in d:
             o.execution_no = d['execution_no']
+        if 'fail_reason' in d:
+            o.fail_reason = d['fail_reason']
         if 'occurred_at' in d:
             o.occurred_at = d['occurred_at']
         if 'record_text' in d:

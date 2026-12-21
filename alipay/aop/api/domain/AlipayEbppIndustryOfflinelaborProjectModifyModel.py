@@ -13,6 +13,7 @@ class AlipayEbppIndustryOfflinelaborProjectModifyModel(object):
         self._job_id = None
         self._job_name = None
         self._job_type = None
+        self._product_scene = None
         self._project_id = None
         self._project_name = None
         self._status = None
@@ -52,6 +53,13 @@ class AlipayEbppIndustryOfflinelaborProjectModifyModel(object):
     @job_type.setter
     def job_type(self, value):
         self._job_type = value
+    @property
+    def product_scene(self):
+        return self._product_scene
+
+    @product_scene.setter
+    def product_scene(self, value):
+        self._product_scene = value
     @property
     def project_id(self):
         return self._project_id
@@ -102,6 +110,11 @@ class AlipayEbppIndustryOfflinelaborProjectModifyModel(object):
                 params['job_type'] = self.job_type.to_alipay_dict()
             else:
                 params['job_type'] = self.job_type
+        if self.product_scene:
+            if hasattr(self.product_scene, 'to_alipay_dict'):
+                params['product_scene'] = self.product_scene.to_alipay_dict()
+            else:
+                params['product_scene'] = self.product_scene
         if self.project_id:
             if hasattr(self.project_id, 'to_alipay_dict'):
                 params['project_id'] = self.project_id.to_alipay_dict()
@@ -134,6 +147,8 @@ class AlipayEbppIndustryOfflinelaborProjectModifyModel(object):
             o.job_name = d['job_name']
         if 'job_type' in d:
             o.job_type = d['job_type']
+        if 'product_scene' in d:
+            o.product_scene = d['product_scene']
         if 'project_id' in d:
             o.project_id = d['project_id']
         if 'project_name' in d:

@@ -47,6 +47,7 @@ class EcConsumeInfo(object):
         self._peer_refund_amount = None
         self._peer_refund_status = None
         self._refund_amount = None
+        self._refund_no = None
         self._refund_status = None
         self._related_pay_no = None
         self._scene_code = None
@@ -330,6 +331,13 @@ class EcConsumeInfo(object):
     def refund_amount(self, value):
         self._refund_amount = value
     @property
+    def refund_no(self):
+        return self._refund_no
+
+    @refund_no.setter
+    def refund_no(self, value):
+        self._refund_no = value
+    @property
     def refund_status(self):
         return self._refund_status
 
@@ -584,6 +592,11 @@ class EcConsumeInfo(object):
                 params['refund_amount'] = self.refund_amount.to_alipay_dict()
             else:
                 params['refund_amount'] = self.refund_amount
+        if self.refund_no:
+            if hasattr(self.refund_no, 'to_alipay_dict'):
+                params['refund_no'] = self.refund_no.to_alipay_dict()
+            else:
+                params['refund_no'] = self.refund_no
         if self.refund_status:
             if hasattr(self.refund_status, 'to_alipay_dict'):
                 params['refund_status'] = self.refund_status.to_alipay_dict()
@@ -709,6 +722,8 @@ class EcConsumeInfo(object):
             o.peer_refund_status = d['peer_refund_status']
         if 'refund_amount' in d:
             o.refund_amount = d['refund_amount']
+        if 'refund_no' in d:
+            o.refund_no = d['refund_no']
         if 'refund_status' in d:
             o.refund_status = d['refund_status']
         if 'related_pay_no' in d:

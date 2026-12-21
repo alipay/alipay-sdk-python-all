@@ -13,6 +13,7 @@ class AlipayTradeProductCreateModel(object):
         self._marketing_features = None
         self._metadata = None
         self._name = None
+        self._smid = None
         self._unit_label = None
         self._url = None
 
@@ -51,6 +52,13 @@ class AlipayTradeProductCreateModel(object):
     @name.setter
     def name(self, value):
         self._name = value
+    @property
+    def smid(self):
+        return self._smid
+
+    @smid.setter
+    def smid(self, value):
+        self._smid = value
     @property
     def unit_label(self):
         return self._unit_label
@@ -94,6 +102,11 @@ class AlipayTradeProductCreateModel(object):
                 params['name'] = self.name.to_alipay_dict()
             else:
                 params['name'] = self.name
+        if self.smid:
+            if hasattr(self.smid, 'to_alipay_dict'):
+                params['smid'] = self.smid.to_alipay_dict()
+            else:
+                params['smid'] = self.smid
         if self.unit_label:
             if hasattr(self.unit_label, 'to_alipay_dict'):
                 params['unit_label'] = self.unit_label.to_alipay_dict()
@@ -121,6 +134,8 @@ class AlipayTradeProductCreateModel(object):
             o.metadata = d['metadata']
         if 'name' in d:
             o.name = d['name']
+        if 'smid' in d:
+            o.smid = d['smid']
         if 'unit_label' in d:
             o.unit_label = d['unit_label']
         if 'url' in d:

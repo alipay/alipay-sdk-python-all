@@ -23,6 +23,8 @@ class XingheLendassistCarfinApplystatusNotifyModel(object):
         self._fin_org = None
         self._fund_rate = None
         self._identity_verified = None
+        self._joint_loan_desc = None
+        self._joint_loan_flag = None
         self._loan_amt = None
         self._loan_date = None
         self._loan_rate = None
@@ -129,6 +131,20 @@ class XingheLendassistCarfinApplystatusNotifyModel(object):
     @identity_verified.setter
     def identity_verified(self, value):
         self._identity_verified = value
+    @property
+    def joint_loan_desc(self):
+        return self._joint_loan_desc
+
+    @joint_loan_desc.setter
+    def joint_loan_desc(self, value):
+        self._joint_loan_desc = value
+    @property
+    def joint_loan_flag(self):
+        return self._joint_loan_flag
+
+    @joint_loan_flag.setter
+    def joint_loan_flag(self, value):
+        self._joint_loan_flag = value
     @property
     def loan_amt(self):
         return self._loan_amt
@@ -359,6 +375,16 @@ class XingheLendassistCarfinApplystatusNotifyModel(object):
                 params['identity_verified'] = self.identity_verified.to_alipay_dict()
             else:
                 params['identity_verified'] = self.identity_verified
+        if self.joint_loan_desc:
+            if hasattr(self.joint_loan_desc, 'to_alipay_dict'):
+                params['joint_loan_desc'] = self.joint_loan_desc.to_alipay_dict()
+            else:
+                params['joint_loan_desc'] = self.joint_loan_desc
+        if self.joint_loan_flag:
+            if hasattr(self.joint_loan_flag, 'to_alipay_dict'):
+                params['joint_loan_flag'] = self.joint_loan_flag.to_alipay_dict()
+            else:
+                params['joint_loan_flag'] = self.joint_loan_flag
         if self.loan_amt:
             if hasattr(self.loan_amt, 'to_alipay_dict'):
                 params['loan_amt'] = self.loan_amt.to_alipay_dict()
@@ -503,6 +529,10 @@ class XingheLendassistCarfinApplystatusNotifyModel(object):
             o.fund_rate = d['fund_rate']
         if 'identity_verified' in d:
             o.identity_verified = d['identity_verified']
+        if 'joint_loan_desc' in d:
+            o.joint_loan_desc = d['joint_loan_desc']
+        if 'joint_loan_flag' in d:
+            o.joint_loan_flag = d['joint_loan_flag']
         if 'loan_amt' in d:
             o.loan_amt = d['loan_amt']
         if 'loan_date' in d:
